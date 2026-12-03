@@ -1,0 +1,162 @@
+[
+  {
+    "id": "9",
+    "mundoId": "guilda-dos-inventores",
+    "slug": "a-maquina-de-boas-vindas",
+    "titulo": "A máquina de boas-vindas",
+    "conceito": "funções",
+    "ordem": 1,
+    "status": "em-breve",
+    "xp": 10,
+    "proximaMissaoId": "10",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-01-a-maquina-de-boas-vindas.mdx",
+    "validacao": {
+      "tipo": "funcao",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "10",
+    "mundoId": "guilda-dos-inventores",
+    "slug": "o-contador-de-moedas",
+    "titulo": "O contador de moedas",
+    "conceito": "while",
+    "ordem": 2,
+    "status": "em-breve",
+    "xp": 10,
+    "proximaMissaoId": "11",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-02-o-contador-de-moedas.mdx",
+    "validacao": {
+      "tipo": "repeticao",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "11",
+    "mundoId": "guilda-dos-inventores",
+    "slug": "o-inventario-inteligente",
+    "titulo": "O inventário inteligente",
+    "conceito": "dicionários",
+    "ordem": 3,
+    "status": "em-breve",
+    "xp": 10,
+    "proximaMissaoId": "12",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-03-o-inventario-inteligente.mdx",
+    "validacao": {
+      "tipo": "dicionario",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "12",
+    "mundoId": "guilda-dos-inventores",
+    "slug": "o-laboratorio-de-pocoes",
+    "titulo": "O laboratório de poções",
+    "conceito": "funções com parâmetros",
+    "ordem": 4,
+    "status": "em-breve",
+    "xp": 10,
+    "proximaMissaoId": "13",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-04-o-laboratorio-de-pocoes.mdx",
+    "validacao": {
+      "tipo": "funcao",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "13",
+    "mundoId": "guilda-dos-inventores",
+    "slug": "a-maquina-quebrada",
+    "titulo": "A máquina quebrada",
+    "conceito": "erros e try/except",
+    "ordem": 5,
+    "status": "em-breve",
+    "xp": 10,
+    "proximaMissaoId": "14",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-05-a-maquina-quebrada.mdx",
+    "validacao": {
+      "tipo": "erro",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "14",
+    "mundoId": "guilda-dos-inventores",
+    "slug": "o-arquivo-secreto",
+    "titulo": "O arquivo secreto",
+    "conceito": "arquivos",
+    "ordem": 6,
+    "status": "em-breve",
+    "xp": 10,
+    "proximaMissaoId": "15",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-06-o-arquivo-secreto.mdx",
+    "validacao": {
+      "tipo": "arquivo",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "15",
+    "mundoId": "guilda-dos-inventores",
+    "slug": "a-loja-do-vilarejo",
+    "titulo": "A loja do vilarejo",
+    "conceito": "listas, dicionários e funções",
+    "ordem": 7,
+    "status": "em-breve",
+    "xp": 10,
+    "proximaMissaoId": "16",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-07-a-loja-do-vilarejo.mdx",
+    "validacao": {
+      "tipo": "projeto",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "16",
+    "mundoId": "guilda-dos-inventores",
+    "slug": "o-torneio-dos-inventores",
+    "titulo": "O torneio dos inventores",
+    "conceito": "projeto integrador",
+    "ordem": 8,
+    "status": "em-breve",
+    "xp": 10,
+    "proximaMissaoId": null,
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-08-o-torneio-dos-inventores.mdx",
+    "validacao": {
+      "tipo": "projeto",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  }
+]

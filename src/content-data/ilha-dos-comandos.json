@@ -1,0 +1,164 @@
+[
+  {
+    "id": "1",
+    "mundoId": "ilha-dos-comandos",
+    "slug": "a-voz-da-ilha",
+    "titulo": "A voz da ilha",
+    "conceito": "print()",
+    "ordem": 1,
+    "status": "disponivel",
+    "xp": 10,
+    "proximaMissaoId": "2",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "Use o Encanto da Voz, print(), para fazer a ilha falar.",
+    "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-01-a-voz-da-ilha.mdx",
+    "validacao": {
+      "tipo": "print",
+      "deveExecutarSemErro": true,
+      "deveConterPrint": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "2",
+    "mundoId": "ilha-dos-comandos",
+    "slug": "a-mochila-magica",
+    "titulo": "A mochila mágica",
+    "conceito": "variáveis",
+    "ordem": 2,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "3",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-02-a-mochila-magica.mdx",
+    "validacao": {
+      "tipo": "variavel",
+      "deveExecutarSemErro": true,
+      "deveConterAtribuicao": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "3",
+    "mundoId": "ilha-dos-comandos",
+    "slug": "o-cofre-dos-numeros",
+    "titulo": "O cofre dos números",
+    "conceito": "números e operadores",
+    "ordem": 3,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "4",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-03-o-cofre-dos-numeros.mdx",
+    "validacao": {
+      "tipo": "numero",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "4",
+    "mundoId": "ilha-dos-comandos",
+    "slug": "a-porta-com-senha",
+    "titulo": "A porta com senha",
+    "conceito": "input() e if",
+    "ordem": 4,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "5",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-04-a-porta-com-senha.mdx",
+    "validacao": {
+      "tipo": "condicional",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "5",
+    "mundoId": "ilha-dos-comandos",
+    "slug": "o-labirinto-repetido",
+    "titulo": "O labirinto repetido",
+    "conceito": "for",
+    "ordem": 5,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "6",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-05-o-labirinto-repetido.mdx",
+    "validacao": {
+      "tipo": "repeticao",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "6",
+    "mundoId": "ilha-dos-comandos",
+    "slug": "o-inventario",
+    "titulo": "O inventário",
+    "conceito": "listas",
+    "ordem": 6,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "7",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-06-o-inventario.mdx",
+    "validacao": {
+      "tipo": "lista",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "7",
+    "mundoId": "ilha-dos-comandos",
+    "slug": "o-guardiao-do-tesouro",
+    "titulo": "O guardião do tesouro",
+    "conceito": "if, elif e else",
+    "ordem": 7,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "8",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-07-o-guardiao-do-tesouro.mdx",
+    "validacao": {
+      "tipo": "condicional",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "8",
+    "mundoId": "ilha-dos-comandos",
+    "slug": "o-mapa-final",
+    "titulo": "O mapa final",
+    "conceito": "revisão geral e mini-jogo de perguntas",
+    "ordem": 8,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": null,
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-08-o-mapa-final.mdx",
+    "validacao": {
+      "tipo": "projeto",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  }
+]

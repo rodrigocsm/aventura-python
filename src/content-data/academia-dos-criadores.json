@@ -1,0 +1,166 @@
+[
+  {
+    "id": "17",
+    "mundoId": "academia-dos-criadores",
+    "slug": "a-oficina-de-personagens",
+    "titulo": "A oficina de personagens",
+    "conceito": "classes e objetos",
+    "ordem": 1,
+    "status": "bloqueada",
+    "xp": 10,
+    "medalha": null,
+    "proximaMissaoId": "18",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-01-a-oficina-de-personagens.mdx",
+    "validacao": {
+      "tipo": "classe",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "18",
+    "mundoId": "academia-dos-criadores",
+    "slug": "o-bestiario",
+    "titulo": "O bestiário",
+    "conceito": "atributos e métodos",
+    "ordem": 2,
+    "status": "bloqueada",
+    "xp": 10,
+    "medalha": null,
+    "proximaMissaoId": "19",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-02-o-bestiario.mdx",
+    "validacao": {
+      "tipo": "classe",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "19",
+    "mundoId": "academia-dos-criadores",
+    "slug": "a-biblioteca-dos-feiticos",
+    "titulo": "A biblioteca dos feitiços",
+    "conceito": "módulos",
+    "ordem": 3,
+    "status": "bloqueada",
+    "xp": 10,
+    "medalha": null,
+    "proximaMissaoId": "20",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-03-a-biblioteca-dos-feiticos.mdx",
+    "validacao": {
+      "tipo": "modulo",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "20",
+    "mundoId": "academia-dos-criadores",
+    "slug": "o-mapa-interativo",
+    "titulo": "O mapa interativo",
+    "conceito": "estruturas de dados",
+    "ordem": 4,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "21",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-04-o-mapa-interativo.mdx",
+    "validacao": {
+      "tipo": "lista",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "21",
+    "mundoId": "academia-dos-criadores",
+    "slug": "o-mensageiro-digital",
+    "titulo": "O mensageiro digital",
+    "conceito": "APIs e dados na web",
+    "ordem": 5,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "22",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-05-o-mensageiro-digital.mdx",
+    "validacao": {
+      "tipo": "api",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "22",
+    "mundoId": "academia-dos-criadores",
+    "slug": "o-estudio-de-jogos",
+    "titulo": "O estúdio de jogos",
+    "conceito": "pygame ou turtle",
+    "ordem": 6,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "23",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-06-o-estudio-de-jogos.mdx",
+    "validacao": {
+      "tipo": "projeto",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    },
+    "observacao": "pygame e turtle não rodam no navegador: esta missão usará Canvas como camada visual, com a lógica escrita em Python."
+  },
+  {
+    "id": "23",
+    "mundoId": "academia-dos-criadores",
+    "slug": "o-laboratorio-de-ia",
+    "titulo": "O laboratório de IA",
+    "conceito": "funções, listas e decisões",
+    "ordem": 7,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": "24",
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-07-o-laboratorio-de-ia.mdx",
+    "validacao": {
+      "tipo": "projeto",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  },
+  {
+    "id": "24",
+    "mundoId": "academia-dos-criadores",
+    "slug": "o-grande-projeto-final",
+    "titulo": "O grande projeto final",
+    "conceito": "projeto completo",
+    "ordem": 8,
+    "status": "bloqueada",
+    "xp": 10,
+    "proximaMissaoId": null,
+    "executor": "navegador",
+    "codigoInicial": "# Escreva seu encanto aqui\n",
+    "dica": "A dica desta missão será adicionada em breve.",
+    "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-08-o-grande-projeto-final.mdx",
+    "validacao": {
+      "tipo": "projeto",
+      "deveExecutarSemErro": true,
+      "saidaEsperada": null
+    }
+  }
+]

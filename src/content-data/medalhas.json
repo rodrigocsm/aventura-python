@@ -1,0 +1,65 @@
+[
+  {
+    "id": "mestre-da-voz",
+    "nome": "Mestre da Voz",
+    "icone": "🗣️",
+    "conceito": "print()",
+    "criterio": {
+      "tipo": "missoes-concluidas",
+      "ids": [
+        "1"
+      ]
+    }
+  },
+  {
+    "id": "guardiao-das-variaveis",
+    "nome": "Guardião das Variáveis",
+    "icone": "🎒",
+    "conceito": "variáveis",
+    "criterio": {
+      "tipo": "missoes-concluidas",
+      "ids": [
+        "2"
+      ]
+    }
+  },
+  {
+    "id": "domador-de-loops",
+    "nome": "Domador de Loops",
+    "icone": "🔁",
+    "conceito": "for e while",
+    "criterio": {
+      "tipo": "missoes-concluidas",
+      "ids": [
+        "5",
+        "10"
+      ]
+    }
+  },
+  {
+    "id": "inventor-de-funcoes",
+    "nome": "Inventor de Funções",
+    "icone": "🧪",
+    "conceito": "funções",
+    "criterio": {
+      "tipo": "missoes-concluidas",
+      "ids": [
+        "9",
+        "12"
+      ]
+    }
+  },
+  {
+    "id": "criador-de-mundos",
+    "nome": "Criador de Mundos",
+    "icone": "🌍",
+    "conceito": "classes e projetos",
+    "criterio": {
+      "tipo": "missoes-concluidas",
+      "ids": [
+        "17",
+        "24"
+      ]
+    }
+  }
+]

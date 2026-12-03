@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ilha-dos-comandos",
+    "nome": "Ilha dos Comandos",
+    "nivel": "Básico",
+    "icone": "🏝️",
+    "status": "desbloqueado",
+    "totalMissoes": 8,
+    "rotuloBotao": "Explorar Ilha dos Comandos",
+    "descricao": "Aprenda os primeiros encantos.",
+    "cor": "mar"
+  },
+  {
+    "id": "guilda-dos-inventores",
+    "nome": "Guilda dos Inventores",
+    "nivel": "Intermediário",
+    "icone": "⚙️",
+    "status": "em-breve",
+    "totalMissoes": 8,
+    "rotuloBotao": "Guilda em breve",
+    "descricao": "Construa suas próprias ferramentas.",
+    "cor": "terra"
+  },
+  {
+    "id": "academia-dos-criadores",
+    "nome": "Academia dos Criadores",
+    "nivel": "Avançado",
+    "icone": "🚀",
+    "status": "bloqueado",
+    "totalMissoes": 8,
+    "rotuloBotao": "Academia bloqueada",
+    "descricao": "Crie seu próprio mundo.",
+    "cor": "uva"
+  }
+]
