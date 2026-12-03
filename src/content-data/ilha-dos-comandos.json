@@ -32,7 +32,7 @@
     "proximaMissaoId": "3",
     "executor": "navegador",
     "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "dica": "Use o sinal de igual (=) para guardar algo na mochila. O nome vai antes do = e o valor vai depois.",
     "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-02-a-mochila-magica.mdx",
     "validacao": {
       "tipo": "variavel",

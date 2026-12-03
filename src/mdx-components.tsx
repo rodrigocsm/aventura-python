@@ -6,11 +6,13 @@ import { DicaDoPixel } from "@/components/conteudo/dica-do-pixel";
 import { DesafioDoExplorador } from "@/components/conteudo/desafio-do-explorador";
 import { AvisoImportante } from "@/components/conteudo/aviso-importante";
 import { MedalhaConquistada } from "@/components/conteudo/medalha-conquistada";
+import { PassoAPasso } from "@/components/conteudo/passo-a-passo";
 
 export const componentesMdx: MDXComponents = {
   CartaDoMestre,
   ObjetivoDaMissao,
   CaixaDeConceito,
+  PassoAPasso,
   DicaDoPixel,
   DesafioDoExplorador,
   AvisoImportante,

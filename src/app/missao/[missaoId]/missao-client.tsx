@@ -11,6 +11,7 @@ import { ModalFeedback } from "@/components/missao/modal-feedback";
 import { ResultadoMissao } from "@/components/missao/resultado-missao";
 import { Terminal } from "@/components/missao/terminal";
 import { ConclusaoContext } from "@/components/conteudo/medalha-conquistada";
+import { AjudaContext } from "@/components/conteudo/ajuda-context";
 import { getMedalha, getMundo } from "@/lib/content";
 import { statusEfetivo, validarMissao } from "@/lib/missions";
 import { useProgresso } from "@/lib/progress";
@@ -35,6 +36,7 @@ export function MissaoClient({ missao, topo, guia }: Props) {
 
   const status = statusEfetivo(missao, mundo, progresso);
   const liberada = status === "disponivel" || status === "concluida";
+  const mostrarGuia = resultado !== null && !resultado.ok && status !== "concluida";
 
   useEffect(() => { if (pronto && liberada) acessar(missao.id); }, [pronto, liberada, missao.id, acessar]);
   // Começa a baixar o Pyodide em segundo plano para a primeira execução ser mais rápida.
@@ -52,7 +54,7 @@ export function MissaoClient({ missao, topo, guia }: Props) {
     }
     setEstado("executando");
     const r = await executarPython(codigo);
-    setSaida(r.saida); 
+    setSaida(r.saida);
     setErro(r.erro);
     const v = validarMissao(missao, codigo, r);
     let xpGanho = 0, medalhasConquistadas: Medalha[] = [];
@@ -79,19 +81,50 @@ export function MissaoClient({ missao, topo, guia }: Props) {
   return (
     <ConclusaoContext.Provider value={status === "concluida"}>
       <BarraMissao missao={missao} />
+
       {topo && <ConteudoMissao variante="topo">{topo}</ConteudoMissao>}
+
       <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
-        <EditorCodigo valor={codigo} aoMudar={setCodigo} desabilitado={estado !== "ocioso"} />
+        <EditorCodigo
+          valor={codigo}
+          aoMudar={setCodigo}
+          desabilitado={estado !== "ocioso"}
+        />
+
         <div className="lg:sticky lg:top-24 lg:self-start">
           <Terminal saida={saida} erro={erro} estado={estado} />
           <BotaoExecutar estado={estado} aoClicar={executar} />
-          <div className="mt-3 flex justify-center"><BotaoDica aoClicar={() => setDica(true)} /></div>
-          {resultado && <ResultadoMissao {...resultado} missao={missao} proximaId={missao.proximaMissaoId} />}
+
+          <div className="mt-3 flex justify-center">
+            <BotaoDica aoClicar={() => setDica(true)} />
+          </div>
+
+          {resultado && (
+            <ResultadoMissao
+              {...resultado}
+              missao={missao}
+              proximaId={missao.proximaMissaoId}
+            />
+          )}
         </div>
       </div>
-      {guia && <ConteudoMissao variante="guia">{guia}</ConteudoMissao>}
-      <div className="mt-6"><Botao href={`/mundo/${mundo.id}`} variante="secundario">Voltar à {mundo.nome}</Botao></div>
-      <ModalFeedback aberto={dica} aoFechar={() => setDica(false)} titulo="Dica do Pixel" mensagem={missao.dica} />
+
+      <AjudaContext.Provider value={mostrarGuia}>
+        {guia && <ConteudoMissao variante="guia">{guia}</ConteudoMissao>}
+      </AjudaContext.Provider>
+
+      <div className="mt-6">
+        <Botao href={`/mundo/${mundo.id}`} variante="secundario">
+          Voltar à {mundo.nome}
+        </Botao>
+      </div>
+
+      <ModalFeedback
+        aberto={dica}
+        aoFechar={() => setDica(false)}
+        titulo="Dica do Pixel"
+        mensagem={missao.dica}
+      />
     </ConclusaoContext.Provider>
   );
 }
