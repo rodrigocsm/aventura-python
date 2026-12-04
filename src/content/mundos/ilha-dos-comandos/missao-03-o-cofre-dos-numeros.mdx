@@ -1,20 +1,16 @@
----
-titulo: O cofre dos números
-conceito: números e operadores
-ordem: 3
----
-
 <CartaDoMestre>
 
 Explorador, você encontrou um cofre antigo escondido entre as pedras da Ilha dos Comandos.
 
-Para abri-lo, é preciso resolver uma conta. O cofre entende números e símbolos matemáticos — os **operadores**.
+Para abri-lo, é preciso resolver uma conta. O cofre entende números e símbolos matemáticos — os **operadores**. Mas ele é muito antigo: só reconhece números puros. Se vier qualquer palavra junto, ele se confunde e não abre.
 
 </CartaDoMestre>
 
 <ObjetivoDaMissao>
 
-Guarde o resultado de `7 + 5` em uma variável chamada `senha` e mostre o resultado no terminal.
+Guarde o resultado de `7 + 5` na variável `senha`.
+
+Mostre **apenas o número** no terminal, sem nenhum texto junto, para o cofre entender.
 
 </ObjetivoDaMissao>
 
@@ -23,7 +19,7 @@ Guarde o resultado de `7 + 5` em uma variável chamada `senha` e mostre o result
 Em Python, os números não usam aspas.
 
 ```python
-7 + 5
+3 + 4
 ```
 
 Os operadores mais comuns são:
@@ -36,27 +32,24 @@ Os operadores mais comuns são:
 Você pode guardar o resultado em uma variável:
 
 ```python
-senha = 7 + 5
+total = 3 + 4
 ```
 
 E mostrar na tela:
 
 ```python
-print(senha)
+print(total)
 ```
 
 </CaixaDeConceito>
 
 <PassoAPasso>
 
-Escreva estas duas linhas no editor:
+- Crie uma variável com o nome pedido.
+- Coloque o sinal de igual e escreva a conta com números, sem aspas.
+- Use o `print()` para mostrar o que ficou guardado, sem texto junto.
+- Aperte **Executar** e confira se o terminal mostrou só o número.
 
-```python
-senha = 7 + 5
-print(senha)
-```
-
-Depois, aperte **Executar**.
 </PassoAPasso>
 
 <AvisoImportante>
@@ -66,13 +59,13 @@ Números não usam aspas.
 Escreva:
 
 ```python
-senha = 7 + 5
+total = 3 + 4
 ```
 
 E não:
 
 ```python
-senha = "7 + 5"
+total = "3 + 4"
 ```
 
 As aspas transformariam isso em texto, não em uma conta.
@@ -81,9 +74,9 @@ As aspas transformariam isso em texto, não em uma conta.
 
 <DesafioDoExplorador>
 
-O cofre pede a soma de `7 + 5`.
+Que tal abrir outro cofre?
 
-Crie uma variável chamada `senha`, guarde o resultado da conta nela e use `print()` para mostrar o resultado.
+Calcule `10 - 4` em uma variável nova e mostre o resultado no terminal.
 
 </DesafioDoExplorador>
 

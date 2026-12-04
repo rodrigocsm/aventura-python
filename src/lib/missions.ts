@@ -21,14 +21,34 @@ export function statusEfetivo(m: Missao, mundo: Mundo, p: Progresso): StatusMiss
 
 export type ResultadoValidacao = { ok: boolean; mensagem: string };
 
+function escaparRegex(texto: string) {
+  return texto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Compara valores simples; listas são comparadas item por item. */
+function mesmoValor(a: unknown, b: unknown): boolean {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.length === b.length && a.every((item, i) => mesmoValor(item, b[i]));
+  }
+  return typeof a === typeof b && a === b;
+}
+
 export function validarMissao(m: Missao, codigo: string, r: ResultadoExecucao): ResultadoValidacao {
   const v = m.validacao;
   if (v.deveExecutarSemErro && !r.ok) return { ok: false, mensagem: r.erro ?? "Algo deu errado, mas é só uma pista!" };
   const sem = codigo.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
+  for (const token of v.deveConter ?? []) {
+    if (!new RegExp(`\\b${escaparRegex(token)}\\b`).test(sem))
+      return { ok: false, mensagem: `Pista: esta missão precisa usar ${token}.` };
+  }
   if (v.deveConterPrint && !/\bprint\s*\(/.test(sem))
     return { ok: false, mensagem: "Pista: use print() e coloque a mensagem entre aspas para a ilha falar." };
-  if (v.deveConterAtribuicao && !/^\s*\w+\s*=[^=]/m.test(sem))
-    return { ok: false, mensagem: "Pista: guarde algo na mochila usando o sinal de igual (=)." };
+  for (const [nome, esperado] of Object.entries(v.variaveisEsperadas ?? {})) {
+    if (!r.variaveis || !(nome in r.variaveis))
+      return { ok: false, mensagem: `Pista: crie a variável "${nome}" com o valor pedido.` };
+    if (!mesmoValor(r.variaveis[nome], esperado))
+      return { ok: false, mensagem: `Pista: confira o valor guardado em "${nome}".` };
+  }
   if (v.saidaEsperada !== null) {
     if (r.saida.trim() !== v.saidaEsperada.trim()) {
       return { ok: false, mensagem: "Quase! O resultado no terminal é diferente do esperado. Confira com calma." };

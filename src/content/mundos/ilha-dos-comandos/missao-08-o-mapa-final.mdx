@@ -1,38 +1,66 @@
----
-titulo: O mapa final
-conceito: revisão geral e mini-jogo de perguntas
-ordem: 8
-status: bloqueada
----
-
-# O mapa final
-
 <CartaDoMestre>
 
-[PLACEHOLDER: História da missão]
+Explorador, chegou a hora de juntar tudo o que você aprendeu para montar o mapa final.
+
+O mapa tem três pistas, e no fim um tesouro espera por você.
 
 </CartaDoMestre>
 
 <ObjetivoDaMissao>
 
-[PLACEHOLDER: Objetivo da missão]
+Crie `pistas = 3`.
+
+Use `for` para mostrar `Seguindo a pista` três vezes.
+
+Depois, use `if` para mostrar `Tesouro encontrado!` quando `pistas` for igual a 3.
 
 </ObjetivoDaMissao>
 
-<CaixaDeConceito titulo="revisão geral e mini-jogo de perguntas">
+<CaixaDeConceito titulo="Juntando as peças">
 
-[PLACEHOLDER: Explicação de revisão geral e mini-jogo de perguntas]
+Você pode usar uma variável para dizer quantas vezes repetir.
+
+```python
+passos = 2
+for i in range(passos):
+    print("Caminhando")
+
+if passos == 2:
+    print("Chegamos!")
+```
+
+Repare que o `if` fica **fora** do `for`. Assim ele mostra a mensagem uma vez só, no fim.
 
 </CaixaDeConceito>
 
-<DicaDoPixel>
+<PassoAPasso>
 
-[PLACEHOLDER: Dica do Pixel]
+- Crie a variável com o número de pistas.
+- Use o `for` com `range` para repetir a mensagem das pistas.
+- Depois do `for`, escreva o `if` comparando a variável com `3`.
+- Coloque a mensagem do tesouro dentro do `if`.
+- Aperte **Executar** e leia o mapa no terminal.
 
-</DicaDoPixel>
+</PassoAPasso>
+
+<AvisoImportante>
+
+Cuidado com a indentação do `if`.
+
+Se ele ficar dentro do `for`, a mensagem do tesouro aparece várias vezes.
+
+</AvisoImportante>
 
 <DesafioDoExplorador>
 
-[PLACEHOLDER: Desafio extra]
+Mude `pistas` para `2` e execute.
+
+O que mudou no mapa e na mensagem final?
 
 </DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Junte o que você aprendeu: um `for` para repetir e um `if` para a mensagem final.
+
+</DicaDoPixel>

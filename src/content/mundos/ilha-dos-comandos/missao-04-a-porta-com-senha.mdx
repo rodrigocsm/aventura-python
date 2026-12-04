@@ -1,38 +1,71 @@
----
-titulo: A porta com senha
-conceito: input() e if
-ordem: 4
-status: bloqueada
----
-
-# A porta com senha
-
 <CartaDoMestre>
 
-[PLACEHOLDER: História da missão]
+Explorador, uma porta antiga bloqueia o caminho. Ela só abre com a palavra mágica certa.
+
+Para escolher entre abrir e continuar fechada, o Python usa o comando `if`, que significa **se**.
 
 </CartaDoMestre>
 
 <ObjetivoDaMissao>
 
-[PLACEHOLDER: Objetivo da missão]
+Crie uma variável `senha` com o texto `"abracadabra"`.
+
+Depois use `if` para mostrar `A porta abriu!` quando a senha estiver certa. Se estiver errada, mostre `A porta continua fechada.`
 
 </ObjetivoDaMissao>
 
-<CaixaDeConceito titulo="input() e if">
+<CaixaDeConceito titulo="O comando if">
 
-[PLACEHOLDER: Explicação de input() e if]
+O `if` olha uma comparação e só faz o que está dentro quando ela é verdadeira.
+
+```python
+chave = "ouro"
+if chave == "ouro":
+    print("Baú aberto!")
+```
+
+Repare em duas coisas: os dois-pontos `:` no fim da linha do `if` e o espaço no começo da linha de dentro. Esse espaço se chama **indentação**.
 
 </CaixaDeConceito>
 
-<DicaDoPixel>
+<PassoAPasso>
 
-[PLACEHOLDER: Dica do Pixel]
+- Crie a variável com a palavra mágica entre aspas.
+- Escreva o `if` comparando a senha com a palavra mágica. Use dois sinais de igual.
+- Coloque a mensagem da porta aberta dentro do `if`.
+- Escreva o `else` com a mensagem da porta fechada.
+- Aperte **Executar** e veja qual mensagem aparece.
 
-</DicaDoPixel>
+</PassoAPasso>
+
+<AvisoImportante>
+
+Esqueceu os dois-pontos? O Python não entende.
+
+Certo:
+
+```python
+if chave == "ouro":
+```
+
+Errado:
+
+```python
+if chave == "ouro"
+```
+
+</AvisoImportante>
 
 <DesafioDoExplorador>
 
-[PLACEHOLDER: Desafio extra]
+Troque a senha por outra palavra e execute de novo.
+
+Qual mensagem aparece agora?
 
 </DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Compare com dois sinais de igual (`==`). Não esqueça os dois-pontos e o espaço no começo da linha de dentro do `if`.
+
+</DicaDoPixel>

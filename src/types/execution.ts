@@ -7,4 +7,6 @@ export type ResultadoExecucao = {
   erro: string | null;
   /** Última linha técnica do erro, para quem quiser ver. */
   detalhe?: string;
+  /** Variáveis públicas criadas pelo código, com o valor final de cada uma. */
+  variaveis?: Record<string, unknown>;
 };

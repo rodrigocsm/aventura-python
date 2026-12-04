@@ -37,7 +37,9 @@
     "validacao": {
       "tipo": "variavel",
       "deveExecutarSemErro": true,
-      "deveConterAtribuicao": true,
+      "variaveisEsperadas": {
+        "mochila": "mapa"
+      },
       "saidaEsperada": null
     }
   },
@@ -53,12 +55,16 @@
     "proximaMissaoId": "4",
     "executor": "navegador",
     "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "dica": "Guarde a conta em uma variável chamada senha. Depois peça ao print() para mostrar só o número, sem palavras junto.",
     "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-03-o-cofre-dos-numeros.mdx",
     "validacao": {
       "tipo": "numero",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConterPrint": true,
+      "variaveisEsperadas": {
+        "senha": 12
+      },
+      "saidaEsperada": "12"
     }
   },
   {
@@ -66,19 +72,26 @@
     "mundoId": "ilha-dos-comandos",
     "slug": "a-porta-com-senha",
     "titulo": "A porta com senha",
-    "conceito": "input() e if",
+    "conceito": "if",
     "ordem": 4,
     "status": "bloqueada",
     "xp": 10,
     "proximaMissaoId": "5",
     "executor": "navegador",
     "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "dica": "Compare com dois sinais de igual (==). Não esqueça os dois-pontos e o espaço no começo da linha de dentro do if.",
     "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-04-a-porta-com-senha.mdx",
     "validacao": {
       "tipo": "condicional",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "if",
+        "else"
+      ],
+      "variaveisEsperadas": {
+        "senha": "abracadabra"
+      },
+      "saidaEsperada": "A porta abriu!"
     }
   },
   {
@@ -93,12 +106,15 @@
     "proximaMissaoId": "6",
     "executor": "navegador",
     "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "dica": "O for repete o que está dentro dele. Use range(3) e cuide da indentação.",
     "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-05-o-labirinto-repetido.mdx",
     "validacao": {
       "tipo": "repeticao",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "for"
+      ],
+      "saidaEsperada": "Andei um passo\nAndei um passo\nAndei um passo"
     }
   },
   {
@@ -113,12 +129,20 @@
     "proximaMissaoId": "7",
     "executor": "navegador",
     "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "dica": "Listas usam colchetes e vírgulas. O primeiro item fica na posição 0.",
     "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-06-o-inventario.mdx",
     "validacao": {
       "tipo": "lista",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConterPrint": true,
+      "variaveisEsperadas": {
+        "inventario": [
+          "mapa",
+          "bússola",
+          "lanterna"
+        ]
+      },
+      "saidaEsperada": "mapa"
     }
   },
   {
@@ -133,12 +157,20 @@
     "proximaMissaoId": "8",
     "executor": "navegador",
     "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "dica": "Use if, elif e else em ordem. Cada comparação termina com dois-pontos.",
     "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-07-o-guardiao-do-tesouro.mdx",
     "validacao": {
       "tipo": "condicional",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "if",
+        "elif",
+        "else"
+      ],
+      "variaveisEsperadas": {
+        "pontos": 7
+      },
+      "saidaEsperada": "Baú dourado"
     }
   },
   {
@@ -146,19 +178,26 @@
     "mundoId": "ilha-dos-comandos",
     "slug": "o-mapa-final",
     "titulo": "O mapa final",
-    "conceito": "revisão geral e mini-jogo de perguntas",
+    "conceito": "revisão geral",
     "ordem": 8,
     "status": "bloqueada",
     "xp": 10,
     "proximaMissaoId": null,
     "executor": "navegador",
     "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "dica": "Junte o que você aprendeu: um for para repetir e um if para a mensagem final.",
     "caminhoMdx": "@/content/mundos/ilha-dos-comandos/missao-08-o-mapa-final.mdx",
     "validacao": {
       "tipo": "projeto",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "for",
+        "if"
+      ],
+      "variaveisEsperadas": {
+        "pistas": 3
+      },
+      "saidaEsperada": "Seguindo a pista\nSeguindo a pista\nSeguindo a pista\nTesouro encontrado!"
     }
   }
 ]

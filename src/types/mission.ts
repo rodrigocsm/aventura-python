@@ -16,11 +16,16 @@ export type TipoValidacao =
   | "api"
   | "projeto";
   
+export type ValorEsperado = string | number | boolean | string[];
+
 export type Validacao = {
   tipo: TipoValidacao;
   deveExecutarSemErro: boolean;
   deveConterPrint?: boolean;
-  deveConterAtribuicao?: boolean;
+  /** Tokens que precisam existir no código, fora de comentários (ex.: "if", "for"). */
+  deveConter?: string[];
+  /** Variáveis que precisam existir no fim da execução, com o valor esperado. */
+  variaveisEsperadas?: Record<string, ValorEsperado>;
   saidaEsperada: string | null;
 };
 

@@ -1,38 +1,69 @@
----
-titulo: O guardião do tesouro
-conceito: if, elif e else
-ordem: 7
-status: bloqueada
----
-
-# O guardião do tesouro
-
 <CartaDoMestre>
 
-[PLACEHOLDER: História da missão]
+Explorador, o guardião do tesouro tem três baús: um simples, um dourado e um lendário.
+
+Ele escolhe o baú pelo número de pontos do aventureiro. Você vai decidir isso com `if`, `elif` e `else`.
 
 </CartaDoMestre>
 
 <ObjetivoDaMissao>
 
-[PLACEHOLDER: Objetivo da missão]
+Crie `pontos = 7`.
+
+Use `if`, `elif` e `else` assim:
+
+- com 10 ou mais pontos, mostre `Baú lendário`;
+- com 5 ou mais pontos, mostre `Baú dourado`;
+- com menos de 5 pontos, mostre `Baú simples`.
 
 </ObjetivoDaMissao>
 
 <CaixaDeConceito titulo="if, elif e else">
 
-[PLACEHOLDER: Explicação de if, elif e else]
+`elif` significa **senão, se**. O Python testa na ordem e para no primeiro que for verdadeiro.
+
+```python
+idade = 12
+if idade >= 18:
+    print("Adulto")
+elif idade >= 10:
+    print("Jovem")
+else:
+    print("Criança")
+```
+
+Cada comparação termina com dois-pontos, e cada linha de dentro precisa de indentação.
 
 </CaixaDeConceito>
 
-<DicaDoPixel>
+<PassoAPasso>
 
-[PLACEHOLDER: Dica do Pixel]
+- Crie a variável com o número de pontos.
+- Comece com o `if` para a pontuação mais alta.
+- Use o `elif` para a pontuação do meio.
+- Termine com o `else` para o resto.
+- Aperte **Executar** e veja qual baú apareceu.
 
-</DicaDoPixel>
+</PassoAPasso>
+
+<AvisoImportante>
+
+A ordem importa! Teste primeiro a pontuação maior.
+
+Se você começar pelo `>= 5`, o guardião nunca chega ao baú lendário.
+
+</AvisoImportante>
 
 <DesafioDoExplorador>
 
-[PLACEHOLDER: Desafio extra]
+Mude os pontos para `12` e execute. Depois tente com `2`.
+
+O guardião escolheu baús diferentes?
 
 </DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Use `if`, `elif` e `else` em ordem. Cada comparação termina com dois-pontos.
+
+</DicaDoPixel>

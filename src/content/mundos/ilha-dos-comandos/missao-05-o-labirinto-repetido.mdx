@@ -1,38 +1,71 @@
----
-titulo: O labirinto repetido
-conceito: for
-ordem: 5
-status: bloqueada
----
-
-# O labirinto repetido
-
 <CartaDoMestre>
 
-[PLACEHOLDER: História da missão]
+Explorador, o labirinto da ilha tem o mesmo corredor três vezes.
+
+Escrever a mesma coisa três vezes é cansativo. O Python tem um jeito de repetir: o `for`.
 
 </CartaDoMestre>
 
 <ObjetivoDaMissao>
 
-[PLACEHOLDER: Objetivo da missão]
+Use `for` para mostrar `Andei um passo` três vezes.
 
 </ObjetivoDaMissao>
 
-<CaixaDeConceito titulo="for">
+<CaixaDeConceito titulo="O laço for">
 
-[PLACEHOLDER: Explicação de for]
+O `for` repete um bloco várias vezes.
+
+```python
+for i in range(2):
+    print("Pulei!")
+```
+
+O `range(2)` diz quantas vezes repetir. Aqui o bloco repete duas vezes.
+
+Não esqueça os dois-pontos no fim da linha do `for` e a indentação da linha de dentro.
 
 </CaixaDeConceito>
 
-<DicaDoPixel>
+<PassoAPasso>
 
-[PLACEHOLDER: Dica do Pixel]
+- Comece a linha com `for` e use `range(3)` para repetir três vezes.
+- Coloque dois-pontos no fim dessa linha.
+- Na linha de dentro, dê um espaço e use o `print()` com a mensagem pedida.
+- Aperte **Executar** e conte as linhas no terminal.
 
-</DicaDoPixel>
+</PassoAPasso>
+
+<AvisoImportante>
+
+A linha de dentro precisa de espaço no começo.
+
+Certo:
+
+```python
+for i in range(2):
+    print("Pulei!")
+```
+
+Errado:
+
+```python
+for i in range(2):
+print("Pulei!")
+```
+
+</AvisoImportante>
 
 <DesafioDoExplorador>
 
-[PLACEHOLDER: Desafio extra]
+Mude o número dentro do `range` e execute de novo.
+
+O labirinto ficou maior ou menor?
 
 </DesafioDoExplorador>
+
+<DicaDoPixel>
+
+O `for` repete o que está dentro dele. Use `range(3)` e cuide da indentação.
+
+</DicaDoPixel>
