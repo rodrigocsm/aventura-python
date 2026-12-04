@@ -1,0 +1,65 @@
+# Decisões do projeto
+
+## Produto
+
+- Curso interativo de Python para crianças a partir de 10 anos.
+- Narrativa de aventura, missões, editor, terminal, XP e medalhas.
+- Linguagem simples, curta, positiva e adequada para a idade.
+- Erros são pistas, nunca falhas.
+
+## Stack
+
+- Next.js 14.2 com App Router.
+- React 18.3.
+- TypeScript estrito.
+- Tailwind CSS.
+- MDX com `next-mdx-remote`, renderizado no servidor.
+- Pyodide 0.26.4 para executar Python no navegador.
+- `localStorage` para progresso local.
+
+## Python
+
+- O Pyodide é servido localmente a partir de `public/pyodide/`.
+- Os arquivos são copiados de `node_modules/pyodide` por `scripts/copiar-pyodide.mjs`.
+- Não há CDN.
+- A execução ocorre na thread principal, sem timeout.
+- `input()` é suportado pelo `prompt()` do navegador; a última linha escrita vira a pergunta. A resposta é ecoada no terminal e cancelar gera `EOFError` com uma pista amigável. Não há campo de entrada integrado ao terminal.
+- `pygame` e `turtle` não funcionam no navegador.
+- A evolução recomendada é mover a execução para um Web Worker com tempo limite e interrupção.
+
+## Fontes de verdade
+
+- O MDX ensina e convida.
+- O JSON decide, valida e recompensa.
+- Metadados, XP, status, progressão e validação pertencem ao JSON.
+- O frontmatter do MDX não é usado; não duplique dados do JSON nele.
+
+## Validação
+
+- A implementação fica em `src/lib/missions.ts`.
+- A validação atual é baseada no código e na saída do terminal.
+- Uma missão só pode ser publicada quando o `<ObjetivoDaMissao>` descreve algo que `validarMissao()` consegue verificar.
+- Missão com validação apenas de “executa sem erro” não deve ser publicada.
+- Mensagens de validação são pistas amigáveis, nunca a resposta completa.
+- Em missões com `input()`, prefira `deveConter` e `variaveisEsperadas`; a saída exata depende do que a criança digitar.
+
+## Dica do Pixel
+
+- O `<DicaDoPixel>` da missão é extraído do MDX no servidor e vira o balão do robô flutuante (`PixelFlutuante`), fixo no canto inferior direito. Ele não aparece no card "Guia da missão".
+- O campo `dica` do JSON é fallback, usado quando a missão não tem `<DicaDoPixel>` ou quando o miolo é `[PLACEHOLDER]`. O modal de dica foi removido.
+- Na Ajuda, o `<DicaDoPixel>` continua como caixa estática.
+
+## Progressão
+
+- IDs globais: 1–8 Ilha, 9–16 Guilda, 17–24 Academia.
+- Desbloqueio sequencial dentro de cada mundo.
+- XP não é concedido duas vezes pela mesma missão.
+- Medalhas são concedidas quando todos os IDs do critério estão concluídos.
+- Moedas, chaves e poções existem no estado, mas ainda não têm regras de ganho ou gasto.
+- O progresso é local ao navegador; não há sincronização entre dispositivos.
+
+## Escopo do MVP
+
+- Sem login, backend, banco de dados ou Supabase sem pedido explícito.
+- Sem bibliotecas novas sem necessidade clara.
+- Sem comandos destrutivos sem confirmação.
