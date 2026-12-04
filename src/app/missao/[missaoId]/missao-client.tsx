@@ -3,11 +3,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Botao } from "@/components/ui/botao";
 import { Cartao } from "@/components/ui/cartao";
 import { BarraMissao } from "@/components/missao/barra-missao";
-import { BotaoDica } from "@/components/missao/botao-dica";
+import { PixelFlutuante } from "@/components/missao/pixel-flutuante";
 import { BotaoExecutar } from "@/components/missao/botao-executar";
 import { ConteudoMissao } from "@/components/missao/conteudo-missao";
 import { EditorCodigo } from "@/components/missao/editor-codigo";
-import { ModalFeedback } from "@/components/missao/modal-feedback";
 import { ResultadoMissao } from "@/components/missao/resultado-missao";
 import { Terminal } from "@/components/missao/terminal";
 import { ConclusaoContext } from "@/components/conteudo/medalha-conquistada";
@@ -22,9 +21,9 @@ import type { Medalha } from "@/types/medal";
 
 type Resultado = { ok: boolean; mensagem: string; xpGanho: number; medalhasConquistadas: Medalha[] };
 
-type Props = { missao: Missao; topo: ReactNode; guia: ReactNode };
+type Props = { missao: Missao; topo: ReactNode; guia: ReactNode; dica: ReactNode };
 
-export function MissaoClient({ missao, topo, guia }: Props) {
+export function MissaoClient({ missao, topo, guia, dica }: Props) {
   const mundo = getMundo(missao.mundoId)!;
   const { progresso, pronto, concluir, acessar } = useProgresso();
   const [codigo, setCodigo] = useState(missao.codigoInicial);
@@ -32,11 +31,11 @@ export function MissaoClient({ missao, topo, guia }: Props) {
   const [saida, setSaida] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [resultado, setResultado] = useState<Resultado | null>(null);
-  const [dica, setDica] = useState(false);
+  const [tentativaFalhou, setTentativaFalhou] = useState(false);
 
   const status = statusEfetivo(missao, mundo, progresso);
   const liberada = status === "disponivel" || status === "concluida";
-  const mostrarGuia = resultado !== null && !resultado.ok && status !== "concluida";
+  const mostrarGuia = tentativaFalhou && status !== "concluida";
 
   useEffect(() => { if (pronto && liberada) acessar(missao.id); }, [pronto, liberada, missao.id, acessar]);
   // Começa a baixar o Pyodide em segundo plano para a primeira execução ser mais rápida.
@@ -44,11 +43,11 @@ export function MissaoClient({ missao, topo, guia }: Props) {
 
   async function executar() {
     if (estado !== "ocioso") return; // evita execuções repetidas
-    setResultado(null); setSaida(""); setErro(null);
+    setResultado(null); setSaida(""); setErro(null); setTentativaFalhou(false);
     setEstado("carregando");
     const pyodide = await carregarPyodide().catch(() => null);
     if (!pyodide) {
-      setErro("Não consegui acordar o Python. Confira a internet e tente de novo!");
+      setErro("Não consegui acordar o Python. Recarregue a página e tente de novo!");
       setEstado("ocioso");
       return;
     }
@@ -56,7 +55,18 @@ export function MissaoClient({ missao, topo, guia }: Props) {
     const r = await executarPython(codigo);
     setSaida(r.saida);
     setErro(r.erro);
+
+    // Missão já concluída: o Desafio do Explorador é exploração livre.
+    // Roda o código e mostra o terminal, mas não valida nem reprova.
+    if (status === "concluida") {
+      setResultado(null);
+      setTentativaFalhou(false);
+      setEstado("ocioso");
+      return;
+    }
+
     const v = validarMissao(missao, codigo, r);
+    setTentativaFalhou(!v.ok);
     let xpGanho = 0, medalhasConquistadas: Medalha[] = [];
     if (v.ok) {
       const c = concluir(missao);
@@ -95,10 +105,6 @@ export function MissaoClient({ missao, topo, guia }: Props) {
           <Terminal saida={saida} erro={erro} estado={estado} />
           <BotaoExecutar estado={estado} aoClicar={executar} />
 
-          <div className="mt-3 flex justify-center">
-            <BotaoDica aoClicar={() => setDica(true)} />
-          </div>
-
           {resultado && (
             <ResultadoMissao
               {...resultado}
@@ -113,18 +119,13 @@ export function MissaoClient({ missao, topo, guia }: Props) {
         {guia && <ConteudoMissao variante="guia">{guia}</ConteudoMissao>}
       </AjudaContext.Provider>
 
-      <div className="mt-6">
+      <div className="mt-6 pb-24">
         <Botao href={`/mundo/${mundo.id}`} variante="secundario">
           Voltar à {mundo.nome}
         </Botao>
       </div>
 
-      <ModalFeedback
-        aberto={dica}
-        aoFechar={() => setDica(false)}
-        titulo="Dica do Pixel"
-        mensagem={missao.dica}
-      />
+      <PixelFlutuante>{dica}</PixelFlutuante>
     </ConclusaoContext.Provider>
   );
 }

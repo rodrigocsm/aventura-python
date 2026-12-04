@@ -15,6 +15,6 @@ export const generateMetadata = ({ params }: Props): Metadata => {
 export default async function Missao({ params }: Props) {
   const missao = getMissao(params.missaoId);
   if (!missao) notFound();
-  const {topo, guia} = await renderizarMissao(missao); // MDX renderizado no servidor
-  return <MissaoClient missao={missao} topo={topo} guia={guia}/>;
+  const { topo, guia, dica } = await renderizarMissao(missao); // MDX renderizado no servidor
+  return <MissaoClient missao={missao} topo={topo} guia={guia} dica={dica} />;
 }
