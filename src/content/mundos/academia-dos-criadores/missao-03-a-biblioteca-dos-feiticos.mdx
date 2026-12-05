@@ -1,0 +1,72 @@
+<CartaDoMestre>
+
+Explorador, a Academia tem uma biblioteca enorme, cheia de feitiços prontos.
+
+Em Python, esses livros se chamam **módulos**. Você não precisa reescrever tudo: basta pegar emprestado o que já existe.
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Use `import math` para trazer o módulo de matemática.
+
+Use `print()` para mostrar o resultado de `math.sqrt(81)`.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="Pegando um módulo emprestado">
+
+O `import` traz um módulo para o seu código. O módulo `math` guarda feitiços de matemática.
+
+```python
+import math
+print(math.ceil(2.1))
+```
+
+Aqui, `math.ceil` arredonda um número **para cima**, e o resultado é `3`. Para usar um feitiço, escreva o nome do módulo, um ponto e o nome do feitiço.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Na primeira linha, escreva `import` e o nome do módulo.
+- Em outra linha, use o `print()`.
+- Dentro dele, escreva o nome do módulo, um ponto e `sqrt` com o número entre parênteses.
+- Aperte **Executar** e veja o resultado. A raiz quadrada de um número é o que, multiplicado por ele mesmo, dá esse número.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+Sempre faça o `import` antes de usar o módulo.
+
+Certo:
+
+```python
+import math
+print(math.ceil(2.1))
+```
+
+Errado:
+
+```python
+print(math.ceil(2.1))
+```
+
+Sem o `import`, o Python diz que não conhece o `math`.
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Troque o `81` por outro número.
+
+Qual raiz quadrada você descobriu?
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Primeiro traga o módulo com `import math`. Depois use `math.sqrt` com o número entre parênteses dentro do `print()`.
+
+</DicaDoPixel>

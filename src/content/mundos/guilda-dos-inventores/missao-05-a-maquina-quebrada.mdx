@@ -1,0 +1,79 @@
+<CartaDoMestre>
+
+Explorador, uma máquina da Guilda quebrou! Ela tentou fazer uma conta impossível e parou de funcionar.
+
+Bons inventores sabem que erros acontecem. Por isso, constroem máquinas que **se protegem**. Em Python, usamos `try` e `except`.
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Use `try` para tentar fazer a conta `10 / 0`.
+
+Use `except` para mostrar `A máquina se protegeu!` quando der erro.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="Tentar e se proteger">
+
+O `try` significa **tente**. O `except` significa **exceto se der erro**.
+
+```python
+try:
+    numero = int("abc")
+    print(numero)
+except:
+    print("Isso não é um número!")
+```
+
+O Python tenta o que está dentro do `try`. Se der erro, ele não trava: pula para o `except` e faz o que está lá.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Escreva `try` e dois-pontos.
+- Dentro dele, com espaço no começo, escreva a conta pedida. Você pode mostrar o resultado com o `print()`.
+- Em uma linha sem espaço no começo, escreva `except` e dois-pontos.
+- Dentro do `except`, com espaço no começo, mostre a mensagem de proteção.
+- Aperte **Executar**. O terminal deve mostrar só a mensagem de proteção.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+O `except` fica alinhado com o `try`, sem espaço no começo.
+
+Certo:
+
+```python
+try:
+    print(int("abc"))
+except:
+    print("Ops!")
+```
+
+Errado:
+
+```python
+try:
+    print(int("abc"))
+    except:
+    print("Ops!")
+```
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Troque a conta por outra que dê erro, como transformar a palavra `"sol"` em número.
+
+A máquina continua se protegendo?
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Coloque a conta difícil dentro do `try` e a mensagem dentro do `except`. Os dois ficam alinhados e terminam com dois-pontos.
+
+</DicaDoPixel>

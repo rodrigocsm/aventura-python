@@ -1,0 +1,67 @@
+<CartaDoMestre>
+
+Explorador, o vilarejo inaugurou uma loja! Ela vende poção e mapa, e o lojista precisa saber quanto custa tudo junto.
+
+Nesta missão você não aprende nada novo. Vai juntar o que já sabe: lista, dicionário e função.
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Crie a lista `itens` com `"poção"` e `"mapa"`.
+
+Crie o dicionário `precos` com `"poção"` valendo `10` e `"mapa"` valendo `5`.
+
+Crie a função `total()` que mostra a soma dos preços, `15`, e chame a função.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="Juntando as peças">
+
+Os itens de uma lista podem ser usados como etiquetas de um dicionário.
+
+```python
+lanches = ["pão", "suco"]
+precos = {"pão": 2, "suco": 3}
+
+def primeiro():
+    print(precos[lanches[0]])
+
+primeiro()
+```
+
+Aqui `lanches[0]` é `"pão"`, e `precos["pão"]` é `2`. A função mostra o preço do primeiro lanche.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Crie a lista e o dicionário, com os nomes e os valores pedidos.
+- Crie a função `total()` com `def`, parênteses e dois-pontos.
+- Dentro dela, descubra o preço de cada item. Você pode somar os dois preços direto ou usar uma variável que começa em zero e um `for`.
+- Mostre a soma com o `print()`.
+- Fora da função, chame `total()` e aperte **Executar**.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+A etiqueta do dicionário precisa ser igual ao item da lista, com a mesma letra e o mesmo acento.
+
+Se a lista tem `"poção"` e o dicionário tem `"pocao"`, o Python não encontra o preço.
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Adicione um terceiro item à lista e ao dicionário.
+
+O total mudou?
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Some os preços dentro da função e mostre o resultado com `print()`. Depois chame `total()` fora da função.
+
+</DicaDoPixel>

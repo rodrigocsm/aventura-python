@@ -1,29 +1,81 @@
 <CartaDoMestre>
 
-[PLACEHOLDER: História da missão]
+Explorador, bem-vindo à Guilda dos Inventores! No portão há uma máquina de boas-vindas, mas ela ainda não sabe cumprimentar ninguém.
+
+Inventores não repetem o mesmo trabalho várias vezes. Eles criam uma **função**: um grupo de passos com nome, pronto para ser usado quando quisermos.
 
 </CartaDoMestre>
 
 <ObjetivoDaMissao>
 
-[PLACEHOLDER: Objetivo da missão]
+Crie uma função chamada `saudacao` com o parâmetro `nome`. Ela deve mostrar o cumprimento no terminal.
+
+Depois chame `saudacao("Pixel")` para aparecer `Olá, Pixel!`.
 
 </ObjetivoDaMissao>
 
-<CaixaDeConceito titulo="funções">
+<CaixaDeConceito titulo="Inventando uma função">
 
-[PLACEHOLDER: Explicação de funções]
+Uma **função** é um truque com nome. Você inventa o truque uma vez e usa quando quiser.
+
+```python
+def despedida(nome):
+    print(f"Tchau, {nome}!")
+
+despedida("Luna")
+```
+
+- `def` cria a função.
+- `nome`, entre parênteses, é um espaço para a informação que você enviar.
+- O `f` antes das aspas deixa colocar o conteúdo de `{nome}` dentro do texto.
+- A última linha **chama** a função, e o texto aparece no terminal.
 
 </CaixaDeConceito>
 
-<DicaDoPixel>
+<PassoAPasso>
 
-[PLACEHOLDER: Dica do Pixel]
+- Escreva `def`, o nome da função e o parâmetro entre parênteses.
+- Termine a linha com dois-pontos.
+- Na linha de dentro, com espaço no começo, use o `print()` com o cumprimento. Use o `f` e as chaves para colocar o nome no texto.
+- Depois da função, em uma linha sem espaço no começo, chame a função com `"Pixel"`.
+- Aperte **Executar** e leia o cumprimento.
 
-</DicaDoPixel>
+</PassoAPasso>
+
+<AvisoImportante>
+
+Criar a função não é o mesmo que usá-la.
+
+Certo:
+
+```python
+def despedida(nome):
+    print(f"Tchau, {nome}!")
+
+despedida("Luna")
+```
+
+Errado:
+
+```python
+def despedida(nome):
+    print(f"Tchau, {nome}!")
+```
+
+Sem a chamada, nada aparece no terminal.
+
+</AvisoImportante>
 
 <DesafioDoExplorador>
 
-[PLACEHOLDER: Desafio extra]
+Chame a função de novo, com outro nome.
+
+Quantos cumprimentos você consegue fazer com uma função só?
 
 </DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Primeiro invente a função com `def`. Depois chame o nome dela com `"Pixel"` entre os parênteses. Sem a chamada, nada aparece!
+
+</DicaDoPixel>

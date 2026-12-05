@@ -1,0 +1,76 @@
+<CartaDoMestre>
+
+Explorador, no Laboratório de IA, os computadores aprendem a **classificar** coisas em grupos, como separar frutas de legumes.
+
+Hoje você monta um classificador simples. Não há nada novo para aprender: você junta lista, função, laço e decisão.
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Crie a lista `verao` com `"sol"` e `"praia"`.
+
+Crie a função `classificar(palavra)`. Ela deve percorrer a lista com `for` e usar `if`: se a palavra for igual a um item, mostrar `verão`.
+
+Chame `classificar("sol")`.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="Juntando as peças">
+
+Uma função pode percorrer uma lista e tomar decisões com `if`.
+
+```python
+numeros = [3, 8, 5]
+
+def achar_grande(limite):
+    for n in numeros:
+        if n > limite:
+            print(n)
+
+achar_grande(4)
+```
+
+Aqui o `for` olha cada número, e o `if` só deixa passar os que são maiores que o limite. O terminal mostra `8` e `5`.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Crie a lista com as duas palavras de verão.
+- Crie a função com `def`, o nome pedido e o parâmetro.
+- Dentro dela, use `for` para olhar cada item da lista.
+- Dentro do `for`, use `if` para comparar a palavra com o item, com dois sinais de igual.
+- Dentro do `if`, mostre a palavra pedida.
+- Chame a função com `"sol"` e aperte **Executar**.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+Cada bloco tem mais espaço no começo do que o anterior: a função, o `for` e o `if`.
+
+```python
+def exemplo(x):
+    for item in lista:
+        if x == item:
+            print("achei")
+```
+
+Se o alinhamento ficar errado, o Python avisa com uma pista.
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Chame a função com uma palavra que não está na lista, como `"neve"`.
+
+O que aparece no terminal?
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+A função tem um `for` com um `if` dentro. O `if` compara a palavra com cada item da lista usando `==`.
+
+</DicaDoPixel>

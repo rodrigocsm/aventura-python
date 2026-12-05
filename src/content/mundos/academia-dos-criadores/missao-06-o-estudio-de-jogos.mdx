@@ -1,0 +1,69 @@
+<CartaDoMestre>
+
+Explorador, o estúdio de jogos da Academia está a todo vapor!
+
+Bibliotecas como `pygame` e `turtle` desenham jogos na tela, mas elas precisam de uma janela que o navegador desta aventura ainda não abre. Por isso, hoje você cria a **lógica** do jogo em texto. É o coração de todo jogo, e a parte visual vem em um próximo passo.
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Crie `energia = 3`.
+
+Use `while` para mostrar `Você explorou` três vezes, diminuindo `energia` a cada volta.
+
+Depois do laço, mostre `Fim da aventura`.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="O coração de um jogo">
+
+Quase todo jogo repete uma ação até alguma coisa acabar, e depois mostra o resultado.
+
+```python
+pontos = 0
+while pontos < 2:
+    print("Ganhou um ponto")
+    pontos = pontos + 1
+print("Você venceu!")
+```
+
+O `while` repete enquanto `pontos` for menor que 2. Quando ele termina, o último `print()` roda uma vez só.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Crie a variável da energia com o valor inicial.
+- Escreva o `while` com uma condição que continue enquanto ainda houver energia.
+- Dentro dele, com espaço no começo, mostre a mensagem e diminua a energia.
+- Depois do laço, em uma linha sem espaço no começo, mostre a mensagem final.
+- Aperte **Executar** e acompanhe a aventura no terminal.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+A mensagem final fica fora do `while`, sem espaço no começo.
+
+Se ela ficar dentro, aparece a cada volta, e não só no fim da aventura.
+
+```python
+print("Você venceu!")
+```
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Mude a energia inicial e execute de novo.
+
+Como seria uma aventura mais longa?
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Use um `while` que continue enquanto a energia for maior que zero e diminua a energia dentro dele. A mensagem final vem depois do laço.
+
+</DicaDoPixel>

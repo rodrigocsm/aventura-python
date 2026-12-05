@@ -1,0 +1,81 @@
+<CartaDoMestre>
+
+Explorador, você chegou ao grande projeto final! A Academia quer ver uma equipe inteira de personagens se apresentando.
+
+Você já sabe tudo o que precisa: classes, funções, listas e laços. É hora de juntar tudo e criar o seu mundo!
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Crie a classe `Personagem` com um `__init__` que guarda o `nome`.
+
+Crie a lista `equipe` com `Personagem("Luna")` e `Personagem("Teo")`.
+
+Crie a função `apresentar(personagem)` que mostra `Olá, eu sou Luna` com o nome do personagem.
+
+Use `for` para chamar `apresentar` com cada membro da equipe.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="Juntando as peças">
+
+Uma lista pode guardar objetos, e o `for` pode usá-los um por um.
+
+```python
+class Livro:
+    def __init__(self, titulo):
+        self.titulo = titulo
+
+estante = [Livro("Mapas"), Livro("Foguetes")]
+
+for livro in estante:
+    print(livro.titulo)
+```
+
+O `for` pega um livro de cada vez e mostra o título guardado nele. Você vai fazer algo parecido, mas com uma função no meio.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Crie a classe e o `__init__`, como na primeira missão da Academia.
+- Crie a lista com os dois personagens dentro de colchetes, separados por vírgula.
+- Crie a função com `def` e o parâmetro. Dentro dela, mostre a apresentação com o nome do personagem.
+- Escreva o `for` para percorrer a equipe e, dentro dele, chame a função com cada membro.
+- Aperte **Executar** e veja a equipe se apresentando.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+Chame a função **dentro** do `for`, com espaço no começo.
+
+Se ela ficar fora, só roda uma vez, e não para cada personagem da equipe.
+
+```python
+for livro in estante:
+    print(livro.titulo)
+```
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Adicione mais um personagem à equipe.
+
+Ele também se apresentou?
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Junte as peças: a classe guarda o nome, a função mostra a apresentação e o `for` chama a função para cada membro da equipe.
+
+</DicaDoPixel>
+
+<MedalhaConquistada nome="Criador de Mundos">
+
+Você terminou o projeto final! Recebeu a medalha Criador de Mundos.
+
+</MedalhaConquistada>

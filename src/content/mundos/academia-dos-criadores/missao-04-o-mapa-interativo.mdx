@@ -1,0 +1,70 @@
+<CartaDoMestre>
+
+Explorador, o mapa da Academia mostra vários lugares, e cada lugar guarda uma lista de coisas.
+
+Para guardar tudo isso, vamos colocar **listas dentro de um dicionário**. Assim cada lugar tem seu nome e suas coisas.
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Crie `mapa` com `"floresta"` guardando a lista `["árvore", "rio"]` e `"caverna"` guardando a lista `["ouro"]`.
+
+Use `print()` para mostrar o segundo item da floresta.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="Listas dentro de um dicionário">
+
+O valor de uma etiqueta pode ser uma lista.
+
+```python
+ilha = {"praia": ["areia", "concha"], "morro": ["pedra"]}
+print(ilha["praia"][0])
+```
+
+Primeiro `ilha["praia"]` busca a lista da praia. Depois `[0]` pega o primeiro item dessa lista. Lembre: a primeira posição é **0**.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Crie o dicionário com o nome `mapa`.
+- Em cada etiqueta, coloque uma lista entre colchetes, com os itens entre aspas.
+- Para mostrar o item, use o `print()` com o nome do mapa e a etiqueta entre colchetes.
+- Logo depois, coloque outro par de colchetes com a posição do item. O segundo item fica na posição 1.
+- Aperte **Executar** e veja o que a floresta guarda.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+Primeiro a etiqueta, depois a posição.
+
+Certo:
+
+```python
+print(ilha["praia"][0])
+```
+
+Errado:
+
+```python
+print(ilha[0]["praia"])
+```
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Mostre o item da caverna.
+
+Depois adicione um lugar novo ao mapa.
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Busque primeiro o lugar, com a etiqueta entre colchetes. Depois use outro par de colchetes com a posição. O segundo item é a posição 1.
+
+</DicaDoPixel>

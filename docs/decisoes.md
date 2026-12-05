@@ -60,6 +60,17 @@
 - O campo `dica` do JSON é fallback, usado quando a missão não tem `<DicaDoPixel>` ou quando o miolo é `[PLACEHOLDER]`. O modal de dica foi removido.
 - Na Ajuda, o `<DicaDoPixel>` continua como caixa estática.
 
+## Conteúdo da Guilda e da Academia
+
+- Textos dinâmicos usam f-strings (`f"Olá, {nome}!"`), apresentadas na missão 9 como parte de usar o parâmetro.
+- Funções só usam `print()` até a missão 24: `return` e o operador `in` não foram ensinados. A missão 23 percorre a lista com `for` e `if` em vez de `if palavra in [...]` com `return`.
+- A missão 10 mostra a medalha “Domador de Loops”, porque o critério dela (missões 5 e 10) fecha ali.
+- “APIs” são dicionários simulados (missão 21) e “jogos” são lógica em texto (missão 22). Não se promete `pygame`, `turtle` nem Canvas.
+- Os arquivos da missão 14 só vivem no sistema de arquivos virtual do Pyodide.
+- Missões de projeto (15, 16, 23 e 24) combinam conceitos já vistos; o exemplo do conceito é parecido, mas não igual.
+- Quando o objetivo exige usar um parâmetro ou uma etiqueta, a validação usa dois casos: a missão 11 mostra `mapa` e `bússola`, a 17 cria `luna` e `teo` e a 18 cria `monstro` e `sombra`. Um valor fixo não passa.
+- As mensagens de `validarMissao()` não citam a ilha.
+
 ## Progressão
 
 - IDs globais: 1–8 Ilha, 9–16 Guilda, 17–24 Academia.

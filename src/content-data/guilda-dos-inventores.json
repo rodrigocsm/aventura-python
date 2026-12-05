@@ -10,13 +10,18 @@
     "xp": 10,
     "proximaMissaoId": "10",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a função saudacao aqui\n\n\n# Chame a função aqui\n",
+    "dica": "Invente a função com def e depois chame o nome dela com \"Pixel\" entre parênteses. Sem a chamada, nada aparece no terminal.",
     "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-01-a-maquina-de-boas-vindas.mdx",
     "validacao": {
       "tipo": "funcao",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "def",
+        "saudacao",
+        "nome"
+      ],
+      "saidaEsperada": "Olá, Pixel!"
     }
   },
   {
@@ -30,13 +35,19 @@
     "xp": 10,
     "proximaMissaoId": "11",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a variável moedas\n\n# Use o while para contar as moedas\n",
+    "dica": "O while repete enquanto a condição for verdadeira. Diminua moedas dentro dele para o laço terminar.",
     "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-02-o-contador-de-moedas.mdx",
     "validacao": {
       "tipo": "repeticao",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "while"
+      ],
+      "variaveisEsperadas": {
+        "moedas": 0
+      },
+      "saidaEsperada": "Moeda\nMoeda\nMoeda"
     }
   },
   {
@@ -50,13 +61,18 @@
     "xp": 10,
     "proximaMissaoId": "12",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie o dicionário inventario\n\n# Mostre o valor do mapa e o da bússola\n",
+    "dica": "As chaves criam o dicionário e os colchetes buscam um valor pela etiqueta. Mostre o valor de \"mapa\" e depois o de \"bússola\", cada um no seu print().",
     "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-03-o-inventario-inteligente.mdx",
     "validacao": {
       "tipo": "dicionario",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "inventario",
+        "mapa",
+        "bússola"
+      ],
+      "saidaEsperada": "1\n2"
     }
   },
   {
@@ -70,13 +86,19 @@
     "xp": 10,
     "proximaMissaoId": "13",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a função preparar\n\n\n# Chame a função aqui\n",
+    "dica": "Coloque os dois nomes entre os parênteses do def, separados por vírgula. Na chamada, a força vem primeiro e a cor depois.",
     "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-04-o-laboratorio-de-pocoes.mdx",
     "validacao": {
       "tipo": "funcao",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "def",
+        "preparar",
+        "nome",
+        "cor"
+      ],
+      "saidaEsperada": "Poção de força azul"
     }
   },
   {
@@ -90,13 +112,18 @@
     "xp": 10,
     "proximaMissaoId": "14",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Use try para tentar a conta\n\n# Use except para se proteger\n",
+    "dica": "Coloque a conta difícil dentro do try e a mensagem dentro do except. Os dois ficam alinhados e terminam com dois-pontos.",
     "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-05-a-maquina-quebrada.mdx",
     "validacao": {
       "tipo": "erro",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "try",
+        "except",
+        "10"
+      ],
+      "saidaEsperada": "A máquina se protegeu!"
     }
   },
   {
@@ -110,13 +137,18 @@
     "xp": 10,
     "proximaMissaoId": "15",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Escreva no arquivo diario.txt\n\n# Abra de novo, leia e mostre o texto\n",
+    "dica": "Use dois blocos with open: um com \"w\" para escrever e outro, sem o \"w\", para ler e mostrar o texto.",
     "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-06-o-arquivo-secreto.mdx",
     "validacao": {
       "tipo": "arquivo",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "open",
+        "write",
+        "read"
+      ],
+      "saidaEsperada": "O tesouro está na fonte."
     }
   },
   {
@@ -130,13 +162,27 @@
     "xp": 10,
     "proximaMissaoId": "16",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a lista itens\n\n# Crie o dicionário precos\n\n# Crie a função total\n\n\n# Chame a função total\n",
+    "dica": "Some os preços dentro da função e mostre o resultado com print(). Depois chame total() fora da função.",
     "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-07-a-loja-do-vilarejo.mdx",
     "validacao": {
       "tipo": "projeto",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "def",
+        "itens",
+        "precos",
+        "total",
+        "10",
+        "5"
+      ],
+      "variaveisEsperadas": {
+        "itens": [
+          "poção",
+          "mapa"
+        ]
+      },
+      "saidaEsperada": "15"
     }
   },
   {
@@ -150,13 +196,20 @@
     "xp": 10,
     "proximaMissaoId": null,
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie o dicionário inventario\n\n# Crie a função usar_item\n\n\n# Chame a função aqui\n",
+    "dica": "Use um if para conferir se o valor do item é maior que zero. Se for, mostre o uso. Se não for, o else mostra a falta.",
     "caminhoMdx": "@/content/mundos/guilda-dos-inventores/missao-08-o-torneio-dos-inventores.mdx",
     "validacao": {
       "tipo": "projeto",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "def",
+        "usar_item",
+        "if",
+        "else",
+        "inventario"
+      ],
+      "saidaEsperada": "Você usou mapa!"
     }
   }
 ]

@@ -1,0 +1,79 @@
+<CartaDoMestre>
+
+Explorador, a Academia guarda um bestiário: um livro com todas as criaturas do reino.
+
+Criaturas não só têm nome. Elas também **fazem coisas**, como rugir, cantar ou falar. Em uma classe, essas ações se chamam **métodos**.
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Crie a classe `Criatura` com um `__init__` que guarda o `nome` e um método `falar()`. O método deve mostrar o nome da criatura seguido de `diz: Grr!`.
+
+Crie `monstro = Criatura("Zeca")` e `sombra = Criatura("Bia")` e chame `falar()` nas duas.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="Atributos e métodos">
+
+O que o objeto **tem** é um **atributo**, como o `nome`. O que o objeto **faz** é um **método**.
+
+```python
+class Passaro:
+    def __init__(self, nome):
+        self.nome = nome
+
+    def cantar(self):
+        print(f"{self.nome} canta: Piu!")
+
+ave = Passaro("Pipa")
+outra = Passaro("Lila")
+ave.cantar()
+outra.cantar()
+```
+
+Um método é uma função dentro da classe. Ele sempre recebe o `self`, para acessar as coisas do objeto. Assim, cada objeto usa o próprio nome. Para chamar, use o objeto, um ponto e o nome do método.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Crie a classe e o `__init__` que guarda o nome, como na missão anterior.
+- Dentro da classe, no mesmo alinhamento do `__init__`, crie o método com `def` e o nome pedido. Coloque `self` entre os parênteses.
+- Dentro do método, use o `print()` com o texto. Use o `f` e `self.nome` para colocar o nome.
+- Fora da classe, crie `monstro = Criatura("Zeca")` e `sombra = Criatura("Bia")`.
+- Chame `falar()` nas duas com o ponto e aperte **Executar**.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+O método precisa do `self` nos parênteses.
+
+Certo:
+
+```python
+def cantar(self):
+```
+
+Errado:
+
+```python
+def cantar():
+```
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Crie um segundo método, como `dormir()`, que mostra uma mensagem diferente.
+
+Cada método faz uma ação da criatura?
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+O método usa `self.nome`, então cada criatura fala o próprio nome. Crie as duas e chame `falar()` nas duas.
+
+</DicaDoPixel>

@@ -42,7 +42,7 @@ export function validarMissao(m: Missao, codigo: string, r: ResultadoExecucao): 
       return { ok: false, mensagem: `Pista: esta missão precisa usar ${token}.` };
   }
   if (v.deveConterPrint && !/\bprint\s*\(/.test(sem))
-    return { ok: false, mensagem: "Pista: use print() e coloque a mensagem entre aspas para a ilha falar." };
+    return { ok: false, mensagem: "Pista: use print() e coloque a mensagem entre aspas para o terminal mostrar algo." };
   for (const [nome, esperado] of Object.entries(v.variaveisEsperadas ?? {})) {
     if (!r.variaveis || !(nome in r.variaveis))
       return { ok: false, mensagem: `Pista: crie a variável "${nome}" com o valor pedido.` };
@@ -56,7 +56,7 @@ export function validarMissao(m: Missao, codigo: string, r: ResultadoExecucao): 
   }
   const exigeSaida = v.deveConterPrint === true || v.saidaEsperada !== null;
   if (exigeSaida && !r.saida.trim()) {
-    return { ok: false, mensagem: "A ilha ainda está em silêncio. Faça o código mostrar algo no terminal!" };
+    return { ok: false, mensagem: "O terminal ainda está em silêncio. Faça o código mostrar algo!" };
   }
   return { ok: true, mensagem: "Funcionou!" };
 }

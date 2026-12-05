@@ -1,0 +1,85 @@
+<CartaDoMestre>
+
+Explorador, chegou o grande torneio da Guilda! Cada inventor precisa mostrar que sabe usar o próprio inventário.
+
+Para vencer, junte funções, dicionários e decisões. Nada de conceito novo: só o que você já domina.
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Crie `inventario = {"mapa": 1, "poção": 0}`.
+
+Crie a função `usar_item(nome)` com `if` e `else`. Se o inventário tiver pelo menos 1 do item, mostre `Você usou mapa!`, com o nome do item. Se não tiver, mostre `Você não tem poção.`, também com o nome do item.
+
+Chame `usar_item("mapa")`.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="Juntando as peças">
+
+Dentro de uma função, você pode olhar um dicionário e decidir com `if` e `else`.
+
+```python
+moedas = {"ouro": 2, "prata": 0}
+
+def gastar(tipo):
+    if moedas[tipo] > 0:
+        print(f"Gastou {tipo}")
+    else:
+        print("Acabou!")
+
+gastar("ouro")
+```
+
+O `moedas[tipo]` busca o valor no dicionário. O `>` confere se ele é maior que zero.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Crie o dicionário com os dois itens.
+- Crie a função com `def`, o nome `usar_item` e o parâmetro.
+- Dentro dela, escreva um `if` que confere se o valor do item é maior que zero.
+- Coloque a mensagem de uso dentro do `if` e a mensagem de falta dentro do `else`. Use o `f` e as chaves para colocar o nome do item.
+- Chame a função com `"mapa"` e aperte **Executar**.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+O `else` fica alinhado com o `if`, e as duas mensagens ficam com espaço no começo.
+
+Certo:
+
+```python
+if moedas[tipo] > 0:
+    print("Gastou!")
+else:
+    print("Acabou!")
+```
+
+Errado:
+
+```python
+if moedas[tipo] > 0:
+    print("Gastou!")
+    else:
+    print("Acabou!")
+```
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Chame a função também com `"poção"`.
+
+Qual mensagem aparece?
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+Use um `if` para conferir se o valor do item é maior que zero. Se for, mostre o uso. Se não for, o `else` mostra a falta.
+
+</DicaDoPixel>

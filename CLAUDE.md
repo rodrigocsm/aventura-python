@@ -256,6 +256,10 @@ A validação está em `src/lib/missions.ts`, na função `validarMissao()`.
 - `saidaEsperada`: compara a saída do terminal com o valor esperado usando `trim()`. Espaços no início e no fim são ignorados. Quando o valor é `null`, não há checagem de saída. Em várias linhas, cada `print` vira uma linha.
 - `tipo`: é metadado descritivo. Hoje não altera o comportamento da validação.
 
+O `deveConter` usa palavra inteira (`\b`): tokens que começam ou terminam com letra acentuada (como `árvore`) nunca casam. Dicionários, classes e objetos não são lidos por `variaveisEsperadas`; use `deveConter` e `saidaEsperada`.
+
+Quando o objetivo exige usar um parâmetro ou uma etiqueta, valide com pelo menos dois usos (duas chamadas ou dois `print()`). Um valor fixo no código não deve passar.
+
 Em missões com `input()`, prefira `deveConter` e `variaveisEsperadas`. A `saidaEsperada` inclui a pergunta e o eco da resposta, então depende do que a criança digitar.
 
 ### Regra de publicação
@@ -266,7 +270,7 @@ Se o objetivo exige conferir nome de variável, valor específico, uso de `if`, 
 
 Não publique missão cuja única regra seja `deveExecutarSemErro`.
 
-As mensagens atuais mencionam “a ilha”. Ao usar a mesma validação em outros mundos, ajuste ou parametrize o texto.
+As mensagens de `validarMissao()` não devem citar um mundo específico, como “a ilha”. Ao usar a mesma validação em outro contexto, ajuste o texto.
 
 Ao criar uma nova regra de validação, atualize:
 

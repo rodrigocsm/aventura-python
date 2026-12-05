@@ -1,0 +1,71 @@
+<CartaDoMestre>
+
+Explorador, o mensageiro digital traz notícias de lugares distantes: o clima, a hora, as notícias.
+
+Apps de verdade pedem essas informações a outros computadores pela internet. Esse pedido se chama **API**. Aqui no navegador, o mensageiro entrega uma resposta de mentirinha, já pronta, para você treinar.
+
+</CartaDoMestre>
+
+<ObjetivoDaMissao>
+
+Crie `resposta` com `"clima"` valendo `"sol"` e `"temperatura"` valendo `25`.
+
+Use `print()` para mostrar só a temperatura.
+
+</ObjetivoDaMissao>
+
+<CaixaDeConceito titulo="A resposta do mensageiro">
+
+Uma API costuma responder com dados organizados em etiquetas e valores. Em Python, isso combina com um dicionário.
+
+```python
+previsao = {"cidade": "Recife", "graus": 30}
+print(previsao["cidade"])
+```
+
+Depois que a resposta chega, você usa o dicionário como sempre: a etiqueta entre colchetes mostra o valor.
+
+</CaixaDeConceito>
+
+<PassoAPasso>
+
+- Crie o dicionário com o nome `resposta`.
+- Coloque a etiqueta do clima com o texto, e a da temperatura com o número. O número fica sem aspas.
+- Use o `print()` com o nome do dicionário e a etiqueta da temperatura entre colchetes.
+- Aperte **Executar** e veja só a temperatura.
+
+</PassoAPasso>
+
+<AvisoImportante>
+
+As etiquetas do dicionário precisam de aspas na hora de buscar.
+
+Certo:
+
+```python
+print(previsao["cidade"])
+```
+
+Errado:
+
+```python
+print(previsao[cidade])
+```
+
+Sem aspas, o Python acha que `cidade` é uma variável.
+
+</AvisoImportante>
+
+<DesafioDoExplorador>
+
+Mostre também o clima.
+
+Que outra informação o mensageiro poderia trazer?
+
+</DesafioDoExplorador>
+
+<DicaDoPixel>
+
+A resposta é um dicionário. Busque a temperatura com o nome do dicionário e a etiqueta entre colchetes, com aspas.
+
+</DicaDoPixel>

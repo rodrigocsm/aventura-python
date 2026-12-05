@@ -8,16 +8,23 @@
     "ordem": 1,
     "status": "bloqueada",
     "xp": 10,
-    "medalha": null,
     "proximaMissaoId": "18",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a classe Personagem\n\n\n# Crie os dois personagens e mostre os nomes\n",
+    "dica": "A classe é o molde. Guarde o nome com self.nome = nome dentro do __init__ e crie dois objetos: um com \"Luna\" e outro com \"Teo\". Mostre o nome dos dois.",
     "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-01-a-oficina-de-personagens.mdx",
     "validacao": {
       "tipo": "classe",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "class",
+        "def",
+        "__init__",
+        "Personagem",
+        "luna",
+        "teo"
+      ],
+      "saidaEsperada": "Luna\nTeo"
     }
   },
   {
@@ -29,16 +36,23 @@
     "ordem": 2,
     "status": "bloqueada",
     "xp": 10,
-    "medalha": null,
     "proximaMissaoId": "19",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a classe Criatura com o método falar\n\n\n# Crie duas criaturas e faça elas falarem\n",
+    "dica": "O método usa self.nome, então cada criatura fala o próprio nome. Crie duas criaturas e chame falar() nas duas.",
     "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-02-o-bestiario.mdx",
     "validacao": {
       "tipo": "classe",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "class",
+        "Criatura",
+        "__init__",
+        "falar",
+        "monstro",
+        "sombra"
+      ],
+      "saidaEsperada": "Zeca diz: Grr!\nBia diz: Grr!"
     }
   },
   {
@@ -50,16 +64,20 @@
     "ordem": 3,
     "status": "bloqueada",
     "xp": 10,
-    "medalha": null,
     "proximaMissaoId": "20",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Traga o módulo math\n\n# Mostre a raiz quadrada de 81\n",
+    "dica": "Primeiro traga o módulo com import math. Depois use math.sqrt com o número entre parênteses dentro do print().",
     "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-03-a-biblioteca-dos-feiticos.mdx",
     "validacao": {
       "tipo": "modulo",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "import",
+        "math",
+        "sqrt"
+      ],
+      "saidaEsperada": "9.0"
     }
   },
   {
@@ -73,13 +91,20 @@
     "xp": 10,
     "proximaMissaoId": "21",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie o dicionário mapa\n\n# Mostre o segundo item da floresta\n",
+    "dica": "Busque primeiro o lugar, com a etiqueta entre colchetes. Depois use outro par de colchetes com a posição. O segundo item é a posição 1.",
     "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-04-o-mapa-interativo.mdx",
     "validacao": {
       "tipo": "lista",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "mapa",
+        "floresta",
+        "caverna",
+        "ouro",
+        "rio"
+      ],
+      "saidaEsperada": "rio"
     }
   },
   {
@@ -93,13 +118,18 @@
     "xp": 10,
     "proximaMissaoId": "22",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a resposta do mensageiro\n\n# Mostre só a temperatura\n",
+    "dica": "A resposta é um dicionário. Busque a temperatura com o nome do dicionário e a etiqueta entre colchetes, com aspas.",
     "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-05-o-mensageiro-digital.mdx",
     "validacao": {
       "tipo": "api",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "resposta",
+        "clima",
+        "temperatura"
+      ],
+      "saidaEsperada": "25"
     }
   },
   {
@@ -113,15 +143,22 @@
     "xp": 10,
     "proximaMissaoId": "23",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a variável energia\n\n# Use o while para explorar\n\n# Mostre a mensagem final\n",
+    "dica": "Use um while que continue enquanto a energia for maior que zero e diminua a energia dentro dele. A mensagem final vem depois do laço.",
     "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-06-o-estudio-de-jogos.mdx",
     "validacao": {
       "tipo": "projeto",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "while",
+        "energia"
+      ],
+      "variaveisEsperadas": {
+        "energia": 0
+      },
+      "saidaEsperada": "Você explorou\nVocê explorou\nVocê explorou\nFim da aventura"
     },
-    "observacao": "pygame e turtle não rodam no navegador: esta missão usará Canvas como camada visual, com a lógica escrita em Python."
+    "observacao": "pygame e turtle não rodam no navegador: a missão usa apenas lógica em texto, com a parte visual deixada para um próximo passo."
   },
   {
     "id": "23",
@@ -134,13 +171,26 @@
     "xp": 10,
     "proximaMissaoId": "24",
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a lista verao\n\n# Crie a função classificar\n\n\n# Chame a função aqui\n",
+    "dica": "A função tem um for com um if dentro. O if compara a palavra com cada item da lista usando ==.",
     "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-07-o-laboratorio-de-ia.mdx",
     "validacao": {
       "tipo": "projeto",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "def",
+        "for",
+        "if",
+        "classificar",
+        "verao"
+      ],
+      "variaveisEsperadas": {
+        "verao": [
+          "sol",
+          "praia"
+        ]
+      },
+      "saidaEsperada": "verão"
     }
   },
   {
@@ -154,13 +204,21 @@
     "xp": 10,
     "proximaMissaoId": null,
     "executor": "navegador",
-    "codigoInicial": "# Escreva seu encanto aqui\n",
-    "dica": "A dica desta missão será adicionada em breve.",
+    "codigoInicial": "# Crie a classe Personagem\n\n# Crie a lista equipe\n\n# Crie a função apresentar\n\n\n# Use o for para apresentar a equipe\n",
+    "dica": "Junte as peças: a classe guarda o nome, a função mostra a apresentação e o for chama a função para cada membro da equipe.",
     "caminhoMdx": "@/content/mundos/academia-dos-criadores/missao-08-o-grande-projeto-final.mdx",
     "validacao": {
       "tipo": "projeto",
       "deveExecutarSemErro": true,
-      "saidaEsperada": null
+      "deveConter": [
+        "class",
+        "def",
+        "for",
+        "equipe",
+        "apresentar",
+        "Personagem"
+      ],
+      "saidaEsperada": "Olá, eu sou Luna\nOlá, eu sou Teo"
     }
   }
 ]
