@@ -43,7 +43,7 @@ export function EditorCodigo({
         Editor do explorador
       </div>
       <div className="flex">
-        <div ref={gutter} aria-hidden="true" className="h-[320px] select-none overflow-hidden whitespace-pre px-3 py-3 text-right leading-8 text-[#6c76b0]">
+        <div ref={gutter} aria-hidden="true" className="h-[clamp(220px,32vh,320px)] select-none overflow-hidden whitespace-pre px-3 py-3 text-right leading-8 text-[#6c76b0]">
           {Array.from({ length: linhas }, (_, indice) => indice + 1).join("\n")}
         </div>
         <textarea
@@ -61,7 +61,7 @@ export function EditorCodigo({
               gutter.current.scrollTop = evento.currentTarget.scrollTop;
             }
           }}
-          className="h-[320px] w-full resize-none bg-transparent py-3 pr-3 leading-8 outline-none focus-visible:bg-white/5"
+          className="h-[clamp(220px,32vh,320px)] w-full resize-none bg-transparent py-3 pr-3 leading-8 outline-none focus-visible:bg-white/5"
         />
       </div>
     </div>

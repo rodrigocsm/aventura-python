@@ -81,6 +81,16 @@ Não coloque narrativa longa no JSON.
 
 O JSON é a fonte de verdade. O frontmatter do MDX é opcional e ignorado pela aplicação: não coloque `status`, `xp`, `medalha` ou `validacao` nele.
 
+## Layout da missão
+
+`renderizarMissao()` separa o MDX por componente (`carta`, `objetivo`, `conceitos`, `avisos`, `passo`, `desafio`, `medalha`, `extra`, `dica`). Não há mais split `topo`/`guia`, nem marcador `{/* guia */}`. O layout é "Aprender | Praticar" (`LayoutMissao`, em `src/components/missao/conteudo-missao.tsx`):
+
+- Aprender (esquerda): `<CartaDoMestre>`, `<CaixaDeConceito>` (recolhível, aberto até a missão ser concluída) e `<AvisoImportante>`.
+- Praticar (direita; sticky só em telas com altura mínima de 800px): `<ObjetivoDaMissao>` ("Sua missão"), editor, Executar, terminal e resultado.
+- Painel dinâmico: `<PassoAPasso>` após tentativa reprovada; `<MedalhaConquistada>` e `<DesafioDoExplorador>` após a conclusão. Fica no topo da esquerda no desktop e abaixo do resultado no mobile. Sem painel, as duas colunas começam na mesma linha; com painel, ele ocupa a primeira linha da esquerda. Nesse caso o grid usa `lg:grid-rows-[auto_1fr]`: a linha do painel tem a altura dos cards e a sobra da coluna direita vai para a segunda linha, sem abrir espaço antes da Carta.
+- O cliente decide o que mostrar; os componentes de conteúdo não usam mais contexto para se esconder.
+- Texto solto fora dos componentes vai para `extra` (coluna "Aprender"). Use cada componente de nível superior no MDX e não aninhe nenhum componente reconhecido: o extrator é regex, então um componente dentro de outro é absorvido pelo bloco externo e renderiza no lugar errado.
+
 ## Componentes MDX
 
 Os componentes disponíveis estão registrados em `src/mdx-components.tsx`:
@@ -167,7 +177,7 @@ Aparece quando a última tentativa terminou com validação reprovada.
 - Não deve entregar o código completo da solução.
 - Deve orientar a próxima tentativa sem remover a oportunidade de descoberta.
 
-O guia aparece depois de qualquer tentativa reprovada, inclusive quando o Python termina com erro. Erros de execução continuam aparecendo no terminal. O guia não aparece depois que a missão já foi concluída.
+O passo a passo aparece no topo da coluna "Aprender" (no mobile, abaixo do resultado) depois de qualquer tentativa reprovada, inclusive quando o Python termina com erro. Erros de execução continuam aparecendo no terminal. Ele não aparece depois que a missão já foi concluída.
 
 ### `<AvisoImportante>`
 
@@ -191,7 +201,7 @@ Alerta sobre um erro comum.
 
 Oferece uma pista curta.
 
-Na missão, o bloco é extraído do MDX no servidor (`renderizarMissao()` em `src/lib/mdx.tsx`) e **não aparece** no `topo` nem no card "Guia da missão". O miolo vira o balão de fala do robô flutuante (`src/components/missao/pixel-flutuante.tsx`), fixo no canto inferior direito. Na página de Ajuda, continua como caixa estática. O extrator aceita atributos na tag. Cada missão deve ter no máximo um bloco: só o primeiro vira balão e os demais são removidos da página. Se a missão não tiver `<DicaDoPixel>`, ou se o miolo for `[PLACEHOLDER]`, o balão usa a `dica` do JSON.
+Na missão, o bloco é extraído do MDX no servidor (`renderizarMissao()` em `src/lib/mdx.tsx`) e **não aparece** na coluna "Aprender". O miolo vira o balão de fala do robô flutuante (`src/components/missao/pixel-flutuante.tsx`), fixo no canto inferior direito. Na página de Ajuda, continua como caixa estática. O extrator aceita atributos na tag. Cada missão deve ter no máximo um bloco: só o primeiro vira balão e os demais são removidos da página. Se a missão não tiver `<DicaDoPixel>`, ou se o miolo for `[PLACEHOLDER]`, o balão usa a `dica` do JSON.
 
 - Deve ser coerente com a `dica` do JSON.
 - Não deve entregar a resposta completa.

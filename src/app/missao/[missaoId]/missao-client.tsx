@@ -1,16 +1,15 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Botao } from "@/components/ui/botao";
 import { Cartao } from "@/components/ui/cartao";
 import { BarraMissao } from "@/components/missao/barra-missao";
 import { PixelFlutuante } from "@/components/missao/pixel-flutuante";
 import { BotaoExecutar } from "@/components/missao/botao-executar";
-import { ConteudoMissao } from "@/components/missao/conteudo-missao";
+import { LayoutMissao } from "@/components/missao/conteudo-missao";
 import { EditorCodigo } from "@/components/missao/editor-codigo";
 import { ResultadoMissao } from "@/components/missao/resultado-missao";
 import { Terminal } from "@/components/missao/terminal";
-import { ConclusaoContext } from "@/components/conteudo/medalha-conquistada";
-import { AjudaContext } from "@/components/conteudo/ajuda-context";
+import type { MissaoRenderizada } from "@/lib/mdx";
 import { getMedalha, getMundo } from "@/lib/content";
 import { statusEfetivo, validarMissao } from "@/lib/missions";
 import { useProgresso } from "@/lib/progress";
@@ -21,9 +20,10 @@ import type { Medalha } from "@/types/medal";
 
 type Resultado = { ok: boolean; mensagem: string; xpGanho: number; medalhasConquistadas: Medalha[] };
 
-type Props = { missao: Missao; topo: ReactNode; guia: ReactNode; dica: ReactNode };
+type Props = { missao: Missao; blocos: MissaoRenderizada };
 
-export function MissaoClient({ missao, topo, guia, dica }: Props) {
+export function MissaoClient({ missao, blocos }: Props) {
+  const { carta, objetivo, conceitos, avisos, passo, desafio, medalha, extra, dica } = blocos;
   const mundo = getMundo(missao.mundoId)!;
   const { progresso, pronto, concluir, acessar } = useProgresso();
   const [codigo, setCodigo] = useState(missao.codigoInicial);
@@ -35,20 +35,53 @@ export function MissaoClient({ missao, topo, guia, dica }: Props) {
 
   const status = statusEfetivo(missao, mundo, progresso);
   const liberada = status === "disponivel" || status === "concluida";
-  const mostrarGuia = tentativaFalhou && status !== "concluida";
+  const concluida = status === "concluida";
+  const mostrarPasso = tentativaFalhou && !concluida;
+  const refTerminal = useRef<HTMLDivElement>(null);
+  const refResultado = useRef<HTMLDivElement>(null);
+  const refPainel = useRef<HTMLDivElement>(null);
+
+  function rolarPara(el: HTMLElement | null, bloco: ScrollLogicalPosition) {
+    requestAnimationFrame(() => {
+      const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el?.scrollIntoView({ block: bloco, behavior: reduzir ? "auto" : "smooth" });
+    });
+  }
+
+  /** Depois de executar, leva o terminal para a tela (só rola se ele estiver fora). */
+  function mostrarTerminal() {
+    rolarPara(refTerminal.current, "nearest");
+  }
+
+  /**
+   * No mobile, o passo a passo fica abaixo do resultado. Depois de uma tentativa reprovada,
+   * rola até o painel (ou o resultado) para a criança não perder a pista.
+   * No desktop as colunas ficam lado a lado; o rolar até o terminal basta.
+   */
+  function mostrarResultado() {
+    requestAnimationFrame(() => {
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        mostrarTerminal();
+        return;
+      }
+      // O painel e o resultado só entram no DOM depois deste render.
+      requestAnimationFrame(() => rolarPara(refPainel.current ?? refResultado.current ?? refTerminal.current, "start"));
+    });
+  }
 
   useEffect(() => { if (pronto && liberada) acessar(missao.id); }, [pronto, liberada, missao.id, acessar]);
   // Começa a baixar o Pyodide em segundo plano para a primeira execução ser mais rápida.
   useEffect(() => { if (liberada) carregarPyodide().catch(() => { }); }, [liberada]);
 
   async function executar() {
-    if (estado !== "ocioso") return; // evita execuções repetidas
+    if (!pronto || estado !== "ocioso") return; // espera o progresso e evita execuções repetidas
     setResultado(null); setSaida(""); setErro(null); setTentativaFalhou(false);
     setEstado("carregando");
     const pyodide = await carregarPyodide().catch(() => null);
     if (!pyodide) {
       setErro("Não consegui acordar o Python. Recarregue a página e tente de novo!");
       setEstado("ocioso");
+      mostrarTerminal();
       return;
     }
     setEstado("executando");
@@ -62,6 +95,7 @@ export function MissaoClient({ missao, topo, guia, dica }: Props) {
       setResultado(null);
       setTentativaFalhou(false);
       setEstado("ocioso");
+      mostrarTerminal();
       return;
     }
 
@@ -76,6 +110,8 @@ export function MissaoClient({ missao, topo, guia, dica }: Props) {
     // Erros do Python já aparecem no terminal: não repete a mesma mensagem no cartão.
     setResultado(!v.ok && r.erro ? null : { ok: v.ok, mensagem: v.mensagem, xpGanho, medalhasConquistadas });
     setEstado("ocioso");
+    if (v.ok) mostrarTerminal();
+    else mostrarResultado();
   }
 
   if (pronto && !liberada) {
@@ -88,36 +124,45 @@ export function MissaoClient({ missao, topo, guia, dica }: Props) {
     );
   }
 
-  return (
-    <ConclusaoContext.Provider value={status === "concluida"}>
-      <BarraMissao missao={missao} />
+  const aprender = (
+    <>
+      {carta}
+      {conceitos && (
+        // Recolhido depois da conclusão; muda de chave para reabrir/fechar quando o status muda.
+        <details key={concluida ? "concluida" : "aberta"} open={!concluida} className="group">
+          <summary className="mb-2 cursor-pointer text-lg font-black">📖 Conceito da missão</summary>
+          <div className="flex flex-col gap-4 [&>*]:!my-0">{conceitos}</div>
+        </details>
+      )}
+      {avisos}
+      {extra}
+    </>
+  );
 
-      {topo && <ConteudoMissao variante="topo">{topo}</ConteudoMissao>}
-
-      <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
-        <EditorCodigo
-          valor={codigo}
-          aoMudar={setCodigo}
-          desabilitado={estado !== "ocioso"}
-        />
-
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <Terminal saida={saida} erro={erro} estado={estado} />
-          <BotaoExecutar estado={estado} aoClicar={executar} />
-
-          {resultado && (
-            <ResultadoMissao
-              {...resultado}
-              missao={missao}
-              proximaId={missao.proximaMissaoId}
-            />
-          )}
-        </div>
+  const pratica = (
+    <>
+      <div className="mb-4 [&>*]:!my-0">{objetivo}</div>
+      <EditorCodigo valor={codigo} aoMudar={setCodigo} desabilitado={estado !== "ocioso"} />
+      <div className="mt-4">
+        <BotaoExecutar estado={estado} aoClicar={executar} />
       </div>
+      <div ref={refTerminal} className="mt-4 scroll-mt-28">
+        <Terminal saida={saida} erro={erro} estado={estado} />
+      </div>
+      {resultado && (
+        <div ref={refResultado} className="scroll-mt-28">
+          <ResultadoMissao {...resultado} missao={missao} proximaId={missao.proximaMissaoId} />
+        </div>
+      )}
+    </>
+  );
 
-      <AjudaContext.Provider value={mostrarGuia}>
-        {guia && <ConteudoMissao variante="guia">{guia}</ConteudoMissao>}
-      </AjudaContext.Provider>
+  const painel = mostrarPasso ? passo : concluida && (medalha || desafio) ? <>{medalha}{desafio}</> : null;
+
+  return (
+    <div className="min-[1200px]:-mx-16">
+      <BarraMissao missao={missao} />
+      <LayoutMissao aprender={aprender} pratica={pratica} painel={painel} painelRef={refPainel} />
 
       <div className="mt-6 pb-24">
         <Botao href={`/mundo/${mundo.id}`} variante="secundario">
@@ -126,6 +171,6 @@ export function MissaoClient({ missao, topo, guia, dica }: Props) {
       </div>
 
       <PixelFlutuante>{dica}</PixelFlutuante>
-    </ConclusaoContext.Provider>
+    </div>
   );
 }

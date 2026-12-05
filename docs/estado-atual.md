@@ -1,6 +1,6 @@
 # Estado atual do conteúdo
 
-Atualizado em: 2026-12-03.
+Atualizado em: 2026-12-04.
 
 ## Missões
 
@@ -44,9 +44,17 @@ Atualizado em: 2026-12-03.
 - A missão 3 pede apenas o número no terminal, com justificativa na narrativa do cofre.
 - `input()` abre o `prompt()` do navegador com a última linha escrita como pergunta. A resposta é ecoada no terminal; cancelar gera `EOFError` com uma pista amigável.
 
+## Layout da missão
+
+- Layout "Aprender | Praticar" implementado (ver `docs/decisoes.md`).
+- O conteúdo aparece no primeiro render; `pronto` só decide o cartão de missão bloqueada. O estado de loading de página inteira foi removido.
+- Sem painel, as duas colunas do desktop começam na mesma linha. Com painel, ele ocupa a primeira linha da esquerda e o grid usa `lg:grid-rows-[auto_1fr]` com gap de 16px, então a altura do editor/terminal não abre espaço antes da Carta.
+- Depois de uma tentativa reprovada, o mobile rola até o painel (passo a passo) e o desktop até o terminal. O painel tem `role="status"` para leitores de tela.
+- Largura do container: 984px de conteúdo (`max-w-5xl`) e 1112px a partir de 1200px (`-mx-16`).
+
 ## Dica do Pixel
 
-- O `<DicaDoPixel>` das missões vira o balão do robô flutuante (canto inferior direito); não aparece mais no Guia da missão.
+- O `<DicaDoPixel>` das missões vira o balão do robô flutuante (canto inferior direito); não aparece mais na coluna "Aprender".
 - O campo `dica` do JSON é só fallback. O botão e o modal de dica foram removidos da missão.
 - `BotaoDica` e `ModalFeedback` foram apagados; `src/components/ui/modal.tsx` continua em uso no mapa.
 - A Ajuda mantém a caixa estática.
@@ -56,6 +64,9 @@ Atualizado em: 2026-12-03.
 - `npm install` executado com sucesso.
 - `npm run typecheck` passou.
 - `npm run build` passou e gerou as 34 páginas.
+- Layout "Aprender | Praticar": medido no Chrome headless em 1440, 1024, 820 e 390px. Sem painel, as colunas do desktop começam na mesma linha; com painel (missão concluída), o painel fica no topo da esquerda e o conceito fecha.
+- O HTML de produção já entrega a Carta do Mestre, o conceito e "Sua missão"; não existe mais o estado "Preparando a missão…".
+- Depois de uma tentativa reprovada em 390px, a página rolou até o painel e ele ficou visível.
 - Robô flutuante da Dica do Pixel: `typecheck` e `build` passaram. Falta o teste manual de layout em 375px, 768px e 1024px e do teclado (`Esc` e clique fora).
 - As 8 soluções da Ilha passaram no Pyodide local. `input()` foi testado com resposta e com cancelamento.
 

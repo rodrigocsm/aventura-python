@@ -34,27 +34,6 @@ export async function renderizarMdx(caminho: string): Promise<ReactNode> {
   return compilar(await lerFonte(caminho));
 }
 
-const MARCADOR_GUIA = "{/* guia */}";
-const FIM_OBJETIVO = "</ObjetivoDaMissao>";
-
-/**
- * Separa o MDX da missão em duas partes:
- *  - topo: história e objetivo (faixa compacta acima do editor);
- *  - guia: conceito, dica, desafio etc. (abaixo do editor).
- * Regra: o corte é o marcador `{/* guia *\/}`, se existir; senão, logo após `</ObjetivoDaMissao>`.
- * Sem nenhum dos dois, tudo vai para o guia.
- */
-export function dividirMissao(fonte: string): { topo: string; guia: string } {
-  const m = fonte.indexOf(MARCADOR_GUIA);
-  if (m >= 0) return { topo: fonte.slice(0, m), guia: fonte.slice(m + MARCADOR_GUIA.length) };
-  const f = fonte.indexOf(FIM_OBJETIVO);
-  if (f >= 0) {
-    const corte = f + FIM_OBJETIVO.length;
-    return { topo: fonte.slice(0, corte), guia: fonte.slice(corte) };
-  }
-  return { topo: "", guia: fonte };
-}
-
 const BLOCO_DICA = /<DicaDoPixel(?:\s[^>]*)?>([\s\S]*?)<\/DicaDoPixel\s*>/;
 const BLOCO_DICA_GLOBAL = /<DicaDoPixel(?:\s[^>]*)?>[\s\S]*?<\/DicaDoPixel\s*>/g;
 
@@ -92,18 +71,59 @@ async function compilarDica(miolo: string): Promise<ReactNode | null> {
   }
 }
 
-export async function renderizarMissao(m: Missao): Promise<{ topo: ReactNode; guia: ReactNode; dica: ReactNode }> {
+const NOMES_BLOCOS = "CartaDoMestre|ObjetivoDaMissao|CaixaDeConceito|PassoAPasso|AvisoImportante|DesafioDoExplorador|MedalhaConquistada";
+const BLOCO = new RegExp(`<(${NOMES_BLOCOS})(?:\\s[^>]*)?>[\\s\\S]*?<\\/\\1\\s*>`, "g");
+
+type Blocos = Record<string, string[]>;
+
+/** Separa os componentes do nível superior do MDX por nome; o que sobrar vai em `resto`. */
+function separarBlocos(fonte: string): { blocos: Blocos; resto: string } {
+  const blocos: Blocos = {};
+  const resto = fonte.replace(BLOCO, (bloco, nome: string) => {
+    (blocos[nome] ??= []).push(bloco);
+    return "";
+  });
+  return { blocos, resto };
+}
+
+export type MissaoRenderizada = {
+  carta: ReactNode;
+  objetivo: ReactNode;
+  conceitos: ReactNode;
+  avisos: ReactNode;
+  passo: ReactNode;
+  desafio: ReactNode;
+  medalha: ReactNode;
+  extra: ReactNode;
+  dica: ReactNode;
+};
+
+/**
+ * Renderiza a missão no servidor, já separada em blocos para o layout "Aprender | Praticar":
+ *  - carta, conceitos e avisos ficam na coluna "Aprender";
+ *  - objetivo fica junto do editor;
+ *  - passo, desafio e medalha formam o painel que o cliente mostra após erro ou conclusão;
+ *  - extra recebe qualquer texto fora dos componentes (por exemplo, placeholders).
+ * Cada nome pode aparecer mais de uma vez; os blocos do mesmo nome são compilados juntos.
+ */
+export async function renderizarMissao(m: Missao): Promise<MissaoRenderizada> {
   const { fonte, dica: miolo } = separarDica(await lerFonte(m.caminhoMdx));
-  // O bloco sai da fonte antes da divisão: não cai em `topo` nem em `guia`.
-  const { topo, guia } = dividirMissao(fonte);
+  const { blocos, resto } = separarBlocos(fonte);
+  const compilarBlocos = async (nome: string) => (blocos[nome] ? compilar(blocos[nome].join("\n\n")) : null);
+  // O título "# ..." e o frontmatter dos placeholders repetiriam o título da página.
+  const sobra = resto.replace(/^# .*$/m, "").replace(/---[\s\S]*?---/, "").trim();
   const dica = (miolo ? await compilarDica(miolo) : null) ?? <p>{m.dica}</p>;
-  // O título "# ..." dos placeholders repetiria o título da página.
-  const topoLimpo = topo.replace(/^# .*$/m, "");
-  return {
-    topo: topoLimpo.replace(/---[\s\S]*?---/, "").trim() ? await compilar(topoLimpo) : null,
-    guia: guia.trim() ? await compilar(guia) : null,
-    dica,
-  };
+  const [carta, objetivo, conceitos, avisos, passo, desafio, medalha, extra] = await Promise.all([
+    compilarBlocos("CartaDoMestre"),
+    compilarBlocos("ObjetivoDaMissao"),
+    compilarBlocos("CaixaDeConceito"),
+    compilarBlocos("AvisoImportante"),
+    compilarBlocos("PassoAPasso"),
+    compilarBlocos("DesafioDoExplorador"),
+    compilarBlocos("MedalhaConquistada"),
+    sobra ? compilar(sobra) : null,
+  ]);
+  return { carta, objetivo, conceitos, avisos, passo, desafio, medalha, extra, dica };
 }
 
 export const renderizarMundo = (id: string) => renderizarMdx(`@/content/mundos/${id}/index.mdx`);

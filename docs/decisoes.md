@@ -43,9 +43,20 @@
 - Mensagens de validação são pistas amigáveis, nunca a resposta completa.
 - Em missões com `input()`, prefira `deveConter` e `variaveisEsperadas`; a saída exata depende do que a criança digitar.
 
+## Layout da missão
+
+- Layout "Aprender | Praticar": conceito ao lado do editor no desktop; no mobile, a ordem é carta, conceito, aviso, objetivo, editor, Executar, terminal, resultado e painel.
+- O split `topo`/`guia` e o `<details>` "Guia da missão" acabaram. O MDX é separado por componente no servidor.
+- Passo a passo (após erro) e medalha com desafio (após conclusão) formam um painel no topo da coluna esquerda. O editor não muda de lugar.
+- Com painel, o grid usa `lg:grid-rows-[auto_1fr]` e `gap` de 16px: a linha do painel fica na altura dos cards e a altura extra do editor/terminal vai para a segunda linha. Assim, um terminal longo não abre espaço entre o painel e a Carta.
+- `AjudaContext` e `ConclusaoContext` foram removidos; o cliente da missão decide o que mostrar.
+- O conteúdo da missão aparece no primeiro render (sem gate de página inteira). `pronto` só decide o cartão de missão bloqueada.
+- O painel dinâmico é anunciado com `role="status"`. No mobile, depois de uma tentativa reprovada, a página rola até o painel (passo a passo); no desktop, até o terminal.
+- O container da missão é mais largo que o resto do site: `max-w-5xl` (984px de conteúdo) com `min-[1200px]:-mx-16`, chegando a 1112px. O header é opaco.
+
 ## Dica do Pixel
 
-- O `<DicaDoPixel>` da missão é extraído do MDX no servidor e vira o balão do robô flutuante (`PixelFlutuante`), fixo no canto inferior direito. Ele não aparece no card "Guia da missão".
+- O `<DicaDoPixel>` da missão é extraído do MDX no servidor e vira o balão do robô flutuante (`PixelFlutuante`), fixo no canto inferior direito. Ele não aparece na coluna "Aprender".
 - O campo `dica` do JSON é fallback, usado quando a missão não tem `<DicaDoPixel>` ou quando o miolo é `[PLACEHOLDER]`. O modal de dica foi removido.
 - Na Ajuda, o `<DicaDoPixel>` continua como caixa estática.
 

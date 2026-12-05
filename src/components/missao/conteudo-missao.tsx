@@ -1,17 +1,35 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
-type Props = { variante: "topo" | "guia"; children: ReactNode };
+type Props = {
+  /** Coluna "Aprender": carta, conceito e aviso. */
+  aprender: ReactNode;
+  /** Coluna "Praticar": objetivo, editor, terminal e resultado. */
+  pratica: ReactNode;
+  /** Painel após erro (passo a passo) ou conclusão (medalha e desafio). */
+  painel?: ReactNode;
+  /** Permite rolar até o painel no mobile depois de uma tentativa reprovada. */
+  painelRef?: Ref<HTMLDivElement>;
+};
 
-/** Envolve o MDX da missão (já renderizado no servidor). */
-export function ConteudoMissao({ variante, children }: Props) {
-  if (variante === "topo") {
-    // Faixa compacta: história e objetivo lado a lado em telas médias.
-    return <div className="mb-5 grid gap-3 text-base md:grid-cols-[2fr_1fr] [&>*]:!my-0">{children}</div>;
-  }
+/**
+ * Layout da missão. A ordem do DOM é a ordem do mobile: aprender, praticar, painel.
+ * No desktop, "Praticar" fica à direita (sticky em telas altas) e o painel vai para o topo da esquerda.
+ * Sem painel, as duas colunas começam na mesma linha; com painel, ele ocupa a primeira linha da esquerda.
+ */
+export function LayoutMissao({ aprender, pratica, painel, painelRef }: Props) {
   return (
-    <details open className="mt-8 rounded-3xl border-[3px] border-ink bg-white p-5 shadow-[0_6px_0_#1d2b4f]">
-      <summary className="cursor-pointer text-xl font-black">📖 Guia da missão</summary>
-      <div className="mt-3 grid gap-4 text-lg md:grid-cols-2 [&>*]:!my-0">{children}</div>
-    </details>
+    <div className={`grid gap-y-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-x-6 ${painel ? "lg:grid-rows-[auto_1fr] lg:gap-y-4" : "lg:gap-y-0"}`}>
+      <div className={`flex flex-col gap-4 text-lg lg:col-start-1 [&>*]:!my-0 ${painel ? "lg:row-start-2" : "lg:row-start-1"}`}>
+        {aprender}
+      </div>
+      <div className={`lg:col-start-2 lg:row-start-1 lg:self-start lg:pb-24 lg:top-24 lg:[@media(min-height:800px)]:sticky ${painel ? "lg:row-span-2" : ""}`}>
+        {pratica}
+      </div>
+      {painel && (
+        <div ref={painelRef} className="flex flex-col gap-4 text-lg lg:col-start-1 lg:row-start-1 [&>*]:!my-0">
+          {painel}
+        </div>
+      )}
+    </div>
   );
 }
