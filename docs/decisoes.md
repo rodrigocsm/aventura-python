@@ -37,11 +37,15 @@
 ## Validação
 
 - A implementação fica em `src/lib/missions.ts`.
-- A validação atual é baseada no código e na saída do terminal.
+- A validação usa o código, a saída do terminal, fatos estruturais do `ast` e provas comportamentais.
+- `estrutura` responde “o conceito apareceu no código?”: chamadas, acessos, atribuições, operações, comparações, laços e `print()` dentro de `if`/laço.
+- `provas` respondem “o conceito funciona com outro valor?”. Elas rodam no mesmo escopo do código, com a saída isolada, sem aparecer no terminal da criança.
+- O analisador fica em `src/lib/analise-python.ts` e roda no Pyodide, em um escopo separado. Nenhuma biblioteca nova é necessária: usa `ast` e `json`.
 - Uma missão só pode ser publicada quando o `<ObjetivoDaMissao>` descreve algo que `validarMissao()` consegue verificar.
 - Missão com validação apenas de “executa sem erro” não deve ser publicada.
 - Mensagens de validação são pistas amigáveis, nunca a resposta completa.
 - Em missões com `input()`, prefira `deveConter` e `variaveisEsperadas`; a saída exata depende do que a criança digitar.
+- A análise é estática: ela não segue o fluxo entre funções. Por isso, quando o bloco importa, a validação usa uma prova comportamental além da estrutura.
 
 ## Layout da missão
 

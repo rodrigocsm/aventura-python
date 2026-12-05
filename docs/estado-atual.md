@@ -15,11 +15,13 @@ Atualizado em: 2026-12-04.
 
 ## Validação
 
-- `validarMissao()` confere execução, tokens (`deveConter`), `print`, variáveis (`variaveisEsperadas`) e saída (`saidaEsperada`).
-- Ilha 1–8 têm validação além de `deveExecutarSemErro`: variáveis, tokens e/ou saída exata.
-- Guilda 9–16 e Academia 17–24 têm `deveConter` e `saidaEsperada` (e `variaveisEsperadas` nas missões 10, 15, 22 e 23). Conferido com as soluções de referência e com a função real `validarMissao()` (ver "Verificação").
-- Dicionários, classes e objetos não podem ser lidos por `variaveisEsperadas`: nessas missões a validação usa `deveConter` e `saidaEsperada`.
-- Missões que exigem usar um parâmetro ou uma etiqueta validam com dois casos: 11 mostra `mapa` e `bússola`, 17 cria `luna` e `teo`, 18 cria `monstro` e `sombra`.
+- `validarMissao()` confere execução, tokens (`deveConter`), `print`, variáveis (`variaveisEsperadas`), saída (`saidaEsperada`), fatos estruturais (`estrutura`) e provas comportamentais (`provas`).
+- `estrutura` é lida do código com o módulo `ast` e prova que o conceito apareceu: chamadas, acessos, atribuições, operações, comparações, laços e `print()` dentro de `if`/laço.
+- `provas` rodam no mesmo escopo do código, com a saída isolada, e testam o comportamento com outro valor. Exemplos: a missão 9 chama `saudacao("Luna")`, a 15 muda um preço antes de chamar `total()` e a 23 testa uma palavra que não está na lista.
+- Ilha 1–8 têm validação além de `deveExecutarSemErro`: variáveis, tokens, estrutura e/ou saída exata.
+- Guilda 9–16 e Academia 17–24 combinam `deveConter`, `saidaEsperada`, `estrutura` e `provas`; `variaveisEsperadas` continua nas missões 10, 15, 22 e 23.
+- Dicionários, classes e objetos não podem ser lidos por `variaveisEsperadas`: nessas missões a validação usa `estrutura`, `provas` e `saidaEsperada`.
+- Missões que exigem usar um parâmetro ou uma etiqueta validam com dois casos: 11 busca `mapa` e `bússola`, 17 cria `luna` e `teo`, 18 cria `monstro` e `sombra`, e as provas usam outros nomes.
 - As mensagens de `validarMissao()` não mencionam mais “a ilha”.
 - A missão 4 deixou de usar `input()`; o conceito agora é `if`.
 
@@ -32,7 +34,8 @@ Atualizado em: 2026-12-04.
 ## Limitações conhecidas
 
 - `input()` usa o `prompt()` do navegador, não um campo dentro do terminal. Muitos diálogos seguidos podem ser bloqueados pelo navegador.
-- A validação não prova que a função foi chamada nem que o erro aconteceu (por exemplo, missões 9 e 13): ela confere os tokens e a saída exata.
+- A análise estrutural é estática: ela não segue o fluxo entre funções. Um `print()` dentro de uma função chamada por um `if` não conta como `print()` dentro do `if`.
+- A missão 14 depende do arquivo no sistema de arquivos virtual do Pyodide; a prova lê o arquivo, mas uma execução anterior bem-sucedida pode deixar o conteúdo no disco virtual.
 - `deveConter` usa `\b`: tokens que começam ou terminam com letra acentuada (como `árvore`) nunca casam. Use só tokens seguros.
 - Missão 14: o arquivo só existe no sistema de arquivos virtual do Pyodide, enquanto a página está aberta.
 - Missão 21: a “API” é um dicionário simulado; não há rede no navegador.
@@ -73,8 +76,9 @@ Atualizado em: 2026-12-04.
 - O HTML de produção já entrega a Carta do Mestre, o conceito e "Sua missão"; não existe mais o estado "Preparando a missão…".
 - Depois de uma tentativa reprovada em 390px, a página rolou até o painel e ele ficou visível.
 - Robô flutuante da Dica do Pixel: `typecheck` e `build` passaram. Falta o teste manual de layout em 375px, 768px e 1024px e do teclado (`Esc` e clique fora).
-- Guilda e Academia: as 16 soluções de referência rodaram em Python 3.15.2 e foram aprovadas pela `validarMissao()` real (código compilado de `missions.ts`); os 16 códigos iniciais reprovam. Os 16 MDX compilam. `npm run typecheck` e `npm run build` passaram depois da alteração (34 páginas). Ainda não foram testadas no Pyodide nem no navegador.
-- As 8 soluções da Ilha passaram no Pyodide local. `input()` foi testado com resposta e com cancelamento.
+- Guilda e Academia: as 16 soluções de referência rodaram em Python 3.15.2 e foram aprovadas pela `validarMissao()` real (código compilado de `missions.ts`); os 16 códigos iniciais reprovam. Os 16 MDX compilam. `npm run typecheck` e `npm run build` passaram depois da alteração (34 páginas).
+- Validação reforçada: as 24 soluções de referência passam no harness com o analisador `ast` e as provas; 22 fachadas simples e 13 fachadas espertas (que passam pelos tokens) reprovam. O analisador e as provas também rodaram no Pyodide 0.26.4 em Node, nas missões 4, 9, 10, 14, 17 e 23. O navegador ainda não foi testado com os novos campos.
+- As 8 soluções da Ilha passaram no Pyodide local (antes da análise estrutural). `input()` foi testado com resposta e com cancelamento.
 
 ## Próximos passos
 

@@ -21,6 +21,18 @@
         "saudacao",
         "nome"
       ],
+      "estrutura": {
+        "chamadas": [
+          "saudacao"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "saudacao(\"Luna\")",
+          "saidaEsperada": "Olá, Luna!",
+          "mensagem": "Pista: a função saudacao precisa usar o nome que chega nela."
+        }
+      ],
       "saidaEsperada": "Olá, Pixel!"
     }
   },
@@ -44,6 +56,23 @@
       "deveConter": [
         "while"
       ],
+      "estrutura": {
+        "lacos": [
+          {
+            "tipo": "while",
+            "condicaoContem": "moedas"
+          }
+        ],
+        "atribuicoes": [
+          {
+            "nome": "moedas",
+            "valorContem": "moedas"
+          }
+        ],
+        "printsNoLaco": [
+          "'Moeda'"
+        ]
+      },
       "variaveisEsperadas": {
         "moedas": 0
       },
@@ -72,6 +101,12 @@
         "mapa",
         "bússola"
       ],
+      "estrutura": {
+        "acessos": [
+          "inventario['mapa']",
+          "inventario['bússola']"
+        ]
+      },
       "saidaEsperada": "1\n2"
     }
   },
@@ -98,6 +133,18 @@
         "nome",
         "cor"
       ],
+      "estrutura": {
+        "chamadas": [
+          "preparar"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "preparar(\"velocidade\", \"verde\")",
+          "saidaEsperada": "Poção de velocidade verde",
+          "mensagem": "Pista: a função preparar precisa usar as duas informações que chegam nela."
+        }
+      ],
       "saidaEsperada": "Poção de força azul"
     }
   },
@@ -123,6 +170,11 @@
         "except",
         "10"
       ],
+      "estrutura": {
+        "operacoes": [
+          "10 / 0"
+        ]
+      },
       "saidaEsperada": "A máquina se protegeu!"
     }
   },
@@ -147,6 +199,20 @@
         "open",
         "write",
         "read"
+      ],
+      "estrutura": {
+        "chamadas": [
+          "open",
+          "write",
+          "read"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "print(open(\"diario.txt\").read())",
+          "saidaEsperada": "O tesouro está na fonte.",
+          "mensagem": "Pista: o texto precisa ficar guardado no arquivo diario.txt para poder ser lido de novo."
+        }
       ],
       "saidaEsperada": "O tesouro está na fonte."
     }
@@ -175,6 +241,18 @@
         "total",
         "10",
         "5"
+      ],
+      "estrutura": {
+        "chamadas": [
+          "total"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "precos[\"poção\"] = 20\ntotal()",
+          "saidaEsperada": "25",
+          "mensagem": "Pista: a função total() precisa somar os preços guardados no dicionário."
+        }
       ],
       "variaveisEsperadas": {
         "itens": [
@@ -208,6 +286,18 @@
         "if",
         "else",
         "inventario"
+      ],
+      "estrutura": {
+        "chamadas": [
+          "usar_item"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "usar_item(\"poção\")",
+          "saidaEsperada": "Você não tem poção.",
+          "mensagem": "Pista: dentro da função, confira a quantidade do item antes de decidir o que mostrar."
+        }
       ],
       "saidaEsperada": "Você usou mapa!"
     }

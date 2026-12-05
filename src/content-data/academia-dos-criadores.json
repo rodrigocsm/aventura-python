@@ -24,6 +24,22 @@
         "luna",
         "teo"
       ],
+      "estrutura": {
+        "chamadas": [
+          "Personagem"
+        ],
+        "acessos": [
+          "luna.nome",
+          "teo.nome"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "print(luna.nome)\nprint(teo.nome)",
+          "saidaEsperada": "Luna\nTeo",
+          "mensagem": "Pista: os objetos luna e teo precisam existir e guardar o nome."
+        }
+      ],
       "saidaEsperada": "Luna\nTeo"
     }
   },
@@ -52,6 +68,19 @@
         "monstro",
         "sombra"
       ],
+      "estrutura": {
+        "chamadas": [
+          "Criatura",
+          "falar"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "Criatura(\"Lila\").falar()",
+          "saidaEsperada": "Lila diz: Grr!",
+          "mensagem": "Pista: cada criatura precisa falar o próprio nome."
+        }
+      ],
       "saidaEsperada": "Zeca diz: Grr!\nBia diz: Grr!"
     }
   },
@@ -76,6 +105,18 @@
         "import",
         "math",
         "sqrt"
+      ],
+      "estrutura": {
+        "chamadas": [
+          "math.sqrt"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "print(math.sqrt(16))",
+          "saidaEsperada": "4.0",
+          "mensagem": "Pista: use math.sqrt() com o número entre parênteses."
+        }
       ],
       "saidaEsperada": "9.0"
     }
@@ -104,6 +145,18 @@
         "ouro",
         "rio"
       ],
+      "estrutura": {
+        "acessos": [
+          "mapa['floresta'][1]"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "print(mapa[\"caverna\"][0])",
+          "saidaEsperada": "ouro",
+          "mensagem": "Pista: o dicionário mapa precisa guardar as listas de cada lugar."
+        }
+      ],
       "saidaEsperada": "rio"
     }
   },
@@ -129,6 +182,18 @@
         "clima",
         "temperatura"
       ],
+      "estrutura": {
+        "acessos": [
+          "resposta['temperatura']"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "print(resposta[\"clima\"])",
+          "saidaEsperada": "sol",
+          "mensagem": "Pista: a resposta precisa ser um dicionário com clima e temperatura."
+        }
+      ],
       "saidaEsperada": "25"
     }
   },
@@ -153,6 +218,23 @@
         "while",
         "energia"
       ],
+      "estrutura": {
+        "lacos": [
+          {
+            "tipo": "while",
+            "condicaoContem": "energia"
+          }
+        ],
+        "atribuicoes": [
+          {
+            "nome": "energia",
+            "valorContem": "energia"
+          }
+        ],
+        "printsNoLaco": [
+          "'Você explorou'"
+        ]
+      },
       "variaveisEsperadas": {
         "energia": 0
       },
@@ -183,6 +265,31 @@
         "if",
         "classificar",
         "verao"
+      ],
+      "estrutura": {
+        "chamadas": [
+          "classificar"
+        ],
+        "lacos": [
+          {
+            "tipo": "for"
+          }
+        ],
+        "printsNoIf": [
+          "'verão'"
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "classificar(\"praia\")",
+          "saidaEsperada": "verão",
+          "mensagem": "Pista: a função precisa encontrar a palavra dentro da lista."
+        },
+        {
+          "codigo": "classificar(\"neve\")",
+          "saidaEsperada": "",
+          "mensagem": "Pista: a função só deve mostrar verão quando a palavra estiver na lista."
+        }
       ],
       "variaveisEsperadas": {
         "verao": [
@@ -217,6 +324,24 @@
         "equipe",
         "apresentar",
         "Personagem"
+      ],
+      "estrutura": {
+        "chamadas": [
+          "apresentar",
+          "Personagem"
+        ],
+        "lacos": [
+          {
+            "tipo": "for"
+          }
+        ]
+      },
+      "provas": [
+        {
+          "codigo": "apresentar(Personagem(\"Bia\"))",
+          "saidaEsperada": "Olá, eu sou Bia",
+          "mensagem": "Pista: a função apresentar precisa mostrar o nome do personagem que chega nela."
+        }
       ],
       "saidaEsperada": "Olá, eu sou Luna\nOlá, eu sou Teo"
     }

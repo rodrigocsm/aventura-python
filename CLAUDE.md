@@ -245,7 +245,7 @@ IDs globais:
 
 ## Validação
 
-A validação está em `src/lib/missions.ts`, na função `validarMissao()`.
+A validação está em `src/lib/missions.ts`, na função `validarMissao()`. O runner fica em `src/lib/python-runner.ts` e o analisador de código fica em `src/lib/analise-python.ts`.
 
 ### Regras atuais
 
@@ -254,13 +254,19 @@ A validação está em `src/lib/missions.ts`, na função `validarMissao()`.
 - `deveConter`: lista de tokens que precisam existir no código, fora de comentários (ex.: `["if", "elif", "else"]`). Verifica o uso, não o comportamento.
 - `variaveisEsperadas`: mapa de nome para valor. O runner lê as variáveis do escopo do Pyodide depois da execução e confere nome e valor final. Aceita texto, número, booleano e lista de textos.
 - `saidaEsperada`: compara a saída do terminal com o valor esperado usando `trim()`. Espaços no início e no fim são ignorados. Quando o valor é `null`, não há checagem de saída. Em várias linhas, cada `print` vira uma linha.
+- `estrutura`: fatos lidos do código com o módulo `ast`. Confere `chamadas`, `acessos`, `atribuicoes`, `operacoes`, `comparacoes`, `lacos`, `prints`, `printsNoIf` e `printsNoLaco`. Use para provar que o conceito apareceu no código, não para repetir o que a saída já prova.
+- `provas`: lista de `{ codigo, saidaEsperada, mensagem? }`. Cada prova roda no mesmo escopo do código, com a saída isolada, depois da execução principal. Use para provar o comportamento com outro valor, não para repetir a saída principal.
 - `tipo`: é metadado descritivo. Hoje não altera o comportamento da validação.
 
-O `deveConter` usa palavra inteira (`\b`): tokens que começam ou terminam com letra acentuada (como `árvore`) nunca casam. Dicionários, classes e objetos não são lidos por `variaveisEsperadas`; use `deveConter` e `saidaEsperada`.
+O `deveConter` usa palavra inteira (`\b`): tokens que começam ou terminam com letra acentuada (como `árvore`) nunca casam. Dicionários, classes e objetos não são lidos por `variaveisEsperadas`; use `estrutura`, `provas` e `saidaEsperada`.
 
-Quando o objetivo exige usar um parâmetro ou uma etiqueta, valide com pelo menos dois usos (duas chamadas ou dois `print()`). Um valor fixo no código não deve passar.
+Quando o objetivo exige usar um parâmetro ou uma etiqueta, valide com pelo menos dois usos (duas chamadas, dois `print()` ou uma prova com outro valor). Um valor fixo no código não deve passar.
 
 Em missões com `input()`, prefira `deveConter` e `variaveisEsperadas`. A `saidaEsperada` inclui a pergunta e o eco da resposta, então depende do que a criança digitar.
+
+Uma prova deve usar um valor diferente do exemplo da missão e uma mensagem amigável para a falha. Ela não deve depender de `input()`, de rede ou de arquivos criados fora da execução.
+
+A análise é estática: `printsNoIf` e `printsNoLaco` não seguem chamadas de função. Se o `print()` estiver dentro de uma função chamada pelo `if` ou pelo laço, use `chamadas` ou uma prova em vez desses campos.
 
 ### Regra de publicação
 
@@ -357,6 +363,7 @@ A evolução recomendada é mover a execução para um Web Worker, com tempo lim
 - [ ] O JSON tem `id`, `mundoId`, `slug`, `titulo`, `conceito`, `ordem`, `status`, `xp`, `proximaMissaoId`, `executor`, `codigoInicial`, `dica`, `caminhoMdx` e `validacao`.
 - [ ] `proximaMissaoId` é `null` apenas na última missão do mundo.
 - [ ] `validacao` tem `tipo`, `deveExecutarSemErro` e `saidaEsperada`.
+- [ ] Se o objetivo exige um conceito que a saída não prova, `validacao.estrutura` ou `validacao.provas` cobre essa exigência.
 - [ ] O MDX existe em `caminhoMdx` e não contém `[PLACEHOLDER]`.
 - [ ] O MDX usa apenas componentes registrados.
 - [ ] O MDX não usa `#` nem `##` soltos.

@@ -85,7 +85,9 @@ export function MissaoClient({ missao, blocos }: Props) {
       return;
     }
     setEstado("executando");
-    const r = await executarPython(codigo);
+    const r = await executarPython(codigo, {
+      provas: concluida ? [] : missao.validacao.provas,
+    });
     setSaida(r.saida);
     setErro(r.erro);
 

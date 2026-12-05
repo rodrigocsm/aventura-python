@@ -1,9 +1,16 @@
-import type { ResultadoExecucao } from "@/types/execution";
+import type {
+  EstruturaCodigo,
+  ProvaExecucao,
+  ResultadoExecucao,
+  ResultadoProva
+} from "@/types/execution";
+import { ANALISADOR_PYTHON } from "./analise-python";
 
 type PyProxy = {
   destroy?: () => void;
   toJs?: (opcoes?: { depth?: number }) => unknown;
   get?: (nome: string) => unknown;
+  set?: (nome: string, valor: unknown) => void;
 };
 type Pyodide = {
   runPythonAsync: (codigo: string, opcoes?: { globals: unknown }) => Promise<unknown>;
@@ -14,6 +21,11 @@ type Pyodide = {
 declare global {
   interface Window { loadPyodide?: (o: { indexURL: string }) => Promise<Pyodide>; }
 }
+
+export type OpcoesExecucao = {
+  /** Provas que rodam depois do código, no mesmo escopo. */
+  provas?: ProvaExecucao[];
+};
 
 // Arquivos copiados de node_modules/pyodide por scripts/copiar-pyodide.mjs.
 const BASE = "/pyodide/";
@@ -85,13 +97,55 @@ async function colherVariaveis(py: Pyodide, escopo: PyProxy): Promise<Record<str
   return variaveis;
 }
 
-export async function executarPython(codigo: string): Promise<ResultadoExecucao> {
+/** Lê os fatos estruturais do código com o módulo `ast`, sem executá-lo. */
+async function analisarEstrutura(py: Pyodide, codigo: string): Promise<EstruturaCodigo | undefined> {
+  const escopo = py.globals.get("dict")();
+  try {
+    escopo.set?.("codigo", codigo);
+    const bruto = await py.runPythonAsync(ANALISADOR_PYTHON, { globals: escopo });
+    const json = typeof bruto === "string" ? bruto : (bruto as PyProxy).toJs?.();
+    if (typeof json !== "string") return undefined;
+    return JSON.parse(json) as EstruturaCodigo;
+  } catch {
+    // A análise é uma ajuda extra: se falhar, a execução continua valendo.
+    return undefined;
+  } finally {
+    escopo.destroy?.();
+  }
+}
+
+/** Roda cada prova no mesmo escopo, com a saída isolada. */
+async function rodarProvas(
+  py: Pyodide,
+  escopo: PyProxy,
+  provas: ProvaExecucao[],
+  reiniciarSaida: () => void,
+  lerSaida: () => string
+): Promise<ResultadoProva[]> {
+  const resultados: ResultadoProva[] = [];
+  for (const prova of provas) {
+    reiniciarSaida();
+    try {
+      await py.runPythonAsync(prova.codigo, { globals: escopo });
+      resultados.push({ ok: true, saida: lerSaida(), erro: null });
+    } catch (e) {
+      const { detalhe } = traduzirErro(e);
+      resultados.push({ ok: false, saida: lerSaida(), erro: detalhe });
+    }
+  }
+  return resultados;
+}
+
+export async function executarPython(
+  codigo: string,
+  opcoes: OpcoesExecucao = {}
+): Promise<ResultadoExecucao> {
   let py: Pyodide;
   try { py = await carregarPyodide(); }
   catch { return { ok: false, saida: "", erro: "Não consegui acordar o Python. Recarregue a página e tente de novo!" }; }
   // Lê os bytes UTF-8 conforme o Python escreve. Isso permite capturar a
   // pergunta do input() antes de o stdin ser lido.
-  const decodificador = new TextDecoder();
+  let decodificador = new TextDecoder();
   let saida = "";
   py.setStdout({
     raw: (byte) => {
@@ -109,16 +163,26 @@ export async function executarPython(codigo: string): Promise<ResultadoExecucao>
     },
   });
   const texto = () => saida + decodificador.decode();
+  const reiniciarSaida = () => {
+    saida = "";
+    decodificador = new TextDecoder();
+  };
   const escopo = py.globals.get("dict")(); // escopo novo a cada execução
   try {
     await py.runPythonAsync(codigo, { globals: escopo });
+    const saidaPrincipal = texto();
     let variaveis: Record<string, unknown> = {};
     try {
       variaveis = await colherVariaveis(py, escopo);
     } catch {
       // Se a coleta falhar, a execução continua válida; só não haverá variáveis para conferir.
     }
-    return { ok: true, saida: texto(), erro: null, variaveis };
+    reiniciarSaida();
+    const estrutura = await analisarEstrutura(py, codigo);
+    const provas = opcoes.provas?.length
+      ? await rodarProvas(py, escopo, opcoes.provas, reiniciarSaida, texto)
+      : undefined;
+    return { ok: true, saida: saidaPrincipal, erro: null, variaveis, estrutura, provas };
   } catch (e) {
     return { ok: false, saida: texto(), ...traduzirErro(e) };
   } finally {

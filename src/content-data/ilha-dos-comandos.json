@@ -61,6 +61,11 @@
       "tipo": "numero",
       "deveExecutarSemErro": true,
       "deveConterPrint": true,
+      "estrutura": {
+        "operacoes": [
+          "7 + 5"
+        ]
+      },
       "variaveisEsperadas": {
         "senha": 12
       },
@@ -88,6 +93,18 @@
         "if",
         "else"
       ],
+      "estrutura": {
+        "comparacoes": [
+          {
+            "esquerda": "senha",
+            "operador": "==",
+            "direita": "'abracadabra'"
+          }
+        ],
+        "printsNoIf": [
+          "'A porta abriu!'"
+        ]
+      },
       "variaveisEsperadas": {
         "senha": "abracadabra"
       },
@@ -114,6 +131,17 @@
       "deveConter": [
         "for"
       ],
+      "estrutura": {
+        "lacos": [
+          {
+            "tipo": "for",
+            "repeticoes": 3
+          }
+        ],
+        "printsNoLaco": [
+          "'Andei um passo'"
+        ]
+      },
       "saidaEsperada": "Andei um passo\nAndei um passo\nAndei um passo"
     }
   },
@@ -135,6 +163,11 @@
       "tipo": "lista",
       "deveExecutarSemErro": true,
       "deveConterPrint": true,
+      "estrutura": {
+        "acessos": [
+          "inventario[0]"
+        ]
+      },
       "variaveisEsperadas": {
         "inventario": [
           "mapa",
@@ -167,6 +200,23 @@
         "elif",
         "else"
       ],
+      "estrutura": {
+        "comparacoes": [
+          {
+            "esquerda": "pontos",
+            "operador": ">=",
+            "direita": "10"
+          },
+          {
+            "esquerda": "pontos",
+            "operador": ">=",
+            "direita": "5"
+          }
+        ],
+        "printsNoIf": [
+          "'Baú dourado'"
+        ]
+      },
       "variaveisEsperadas": {
         "pontos": 7
       },
@@ -194,6 +244,27 @@
         "for",
         "if"
       ],
+      "estrutura": {
+        "lacos": [
+          {
+            "tipo": "for",
+            "repeticoes": 3
+          }
+        ],
+        "comparacoes": [
+          {
+            "esquerda": "pistas",
+            "operador": "==",
+            "direita": "3"
+          }
+        ],
+        "printsNoLaco": [
+          "'Seguindo a pista'"
+        ],
+        "printsNoIf": [
+          "'Tesouro encontrado!'"
+        ]
+      },
       "variaveisEsperadas": {
         "pistas": 3
       },
